@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hershey's Admin Panel - 24/7 Live & Lifetime Ledger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0c0605;
+            --card-dark: #1d0e0a;
+            --surface-dark: #2a140e;
+            --gold-gradient: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            --choco-gradient: linear-gradient(150deg, #1b0b07 0%, #38150c 55%, #120704 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #070302;
+            color: #fffbeb;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .admin-shell {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100vh;
+            background: var(--bg-dark);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+            padding-bottom: 36px;
+        }
+
+        /* ================= LOGIN GATE ================= */
+        .gate-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top, #4d1b0f 0%, var(--bg-dark) 80%);
+        }
+
+        .gate-card {
+            width: 100%;
+            background: var(--card-dark);
+            border: 1.5px solid #d97706;
+            border-radius: 22px;
+            padding: 24px 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .gate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid #f59e0b;
+            color: #fde68a;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(245, 158, 11, 0.4);
+            background: #120805;
+            color: #fffbeb;
+            font-size: 15px;
+            text-align: center;
+            letter-spacing: 3px;
+            outline: none;
+            margin: 14px 0;
+        }
+
+        .gate-input:focus {
+            border-color: #fbbf24;
+        }
+
+        .btn-gold {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: #1b0b07;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* ================= DASHBOARD ================= */
+        .admin-header {
+            background: var(--choco-gradient);
+            padding: 16px 18px;
+            border-bottom: 1.5px solid rgba(245, 158, 11, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #fde68a;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-top: 4px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.8); }
+            70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fde68a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .body-pad {
+            padding: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-box {
+            background: var(--card-dark);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 14px;
+            padding: 13px;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            color: #d6d3d1;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-top: 3px;
+        }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: var(--card-dark);
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            color: #e7e5e4;
+            padding: 9px 4px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--gold-gradient);
+            color: #1b0b07;
+            border-color: #fbbf24;
+        }
+
+        .section-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin: 12px 0 8px 0;
+        }
+
+        .item-card {
+            background: var(--card-dark);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .row-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-meta {
+            font-size: 12px;
+            color: #d6d3d1;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid #059669;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid #d97706;
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #dc2626;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .filter-pill {
+            flex: 1;
+            background: #120805;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #d6d3d1;
+            padding: 6px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-pill.active {
+            background: rgba(245, 158, 11, 0.25);
+            color: #fbbf24;
+            border-color: #fbbf24;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-approve {
+            flex: 1;
+            background: #059669;
+            color: #ffffff;
+            border: none;
+            padding: 9px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        .btn-reject {
+            flex: 1;
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 9px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        .dark-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            background: #120805;
+            color: #fffbeb;
+            font-size: 13px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fde68a;
+            margin-bottom: 5px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1b0b07;
+            border: 1.5px solid #f59e0b;
+            color: #fffbeb;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 3000;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast">Notification</div>
+
+<!-- ================= PASSWORD GATE (7080) ================= -->
+<div class="admin-shell gate-screen" id="gateScreen">
+    <div class="gate-card">
+        <div class="gate-badge"><i class="fas fa-shield-alt"></i> HERSHEY'S ADMIN PANEL</div>
+        <h2 style="font-size: 20px; color: #ffffff;">Admin Login</h2>
+        <p style="font-size: 12.5px; color: #d6d3d1; margin-top: 4px;">24/7 Live & Offline Synced with Hershey's Milk Chocolate Portal.</p>
+        <p style="font-size: 11px; color: #fbbf24; margin-top: 4px;">Portal: https://millchocolatecom.vercel.app</p>
+
+        <input type="password" id="adminPasswordInput" class="gate-input" placeholder="••••" maxlength="10" onkeydown="if(event.key==='Enter') unlockAdmin()">
+        <button class="btn-gold" onclick="unlockAdmin()">
+            <i class="fas fa-lock-open"></i> Enter Admin Panel
+        </button>
+    </div>
+</div>
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<div class="admin-shell" id="dashboardScreen" style="display: none;">
+    <div class="admin-header">
+        <div>
+            <div style="font-size: 10.5px; color: #fbbf24; font-weight: 700; letter-spacing: 0.7px;">HERSHEY'S PORTAL ADMIN</div>
+            <h3 style="font-size: 16px; color: #ffffff;">Control & Lifetime Ledger</h3>
+            <div class="live-pill">
+                <span class="live-dot"></span>
+                <span id="syncStatusText">24/7 Live • millchocolatecom.vercel.app</span>
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="icon-btn" onclick="syncAndRender()" title="Sync & Refresh"><i class="fas fa-sync-alt"></i></button>
+            <button class="icon-btn" onclick="lockAdmin()" title="Lock Admin"><i class="fas fa-lock"></i></button>
+        </div>
+    </div>
+
+    <div class="body-pad">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Registered Users</div>
+                <div class="stat-val" id="statUsers">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Pending Requests</div>
+                <div class="stat-val" id="statPendingAll">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Total Approved Deposit</div>
+                <div class="stat-val" style="color: #34d399;" id="statTotalDep">৳0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Total Approved Withdraw</div>
+                <div class="stat-val" style="color: #f87171;" id="statTotalWd">৳0</div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" id="tab-requests" onclick="switchAdminTab('requests')">Requests</button>
+            <button class="tab-btn" id="tab-history" onclick="switchAdminTab('history')">History</button>
+            <button class="tab-btn" id="tab-users" onclick="switchAdminTab('users')">Users</button>
+            <button class="tab-btn" id="tab-settings" onclick="switchAdminTab('settings')">Settings</button>
+        </div>
+
+        <div id="adminViewContainer"></div>
+    </div>
+</div>
+
+<script>
+    // Connected directly to Hershey's Milk Chocolate Portal (v5)
+    const PORTAL_BASE_URL = 'https://millchocolatecom.vercel.app';
+    const DB_KEY = 'hersheys_milk_chocolate_db_v5';
+    const CONFIG_KEY = 'hersheys_portal_config_v5';
+    const LIFETIME_LEDGER_KEY = 'hersheys_lifetime_ledger_v5';
+    const DEPOSIT_AUTO_MS = 7 * 60 * 1000;
+    const BACKEND_URL = 'http://192.168.0.104:45267/PHP_File.php';
+    const ADMIN_CODE = '7080';
+
+    const DEFAULT_CONFIG = {
+        portalUrl: PORTAL_BASE_URL,
+        signupBonus: 50,
+        firstPlanBonus: 100,
+        nagadNumber: '01754069665'
+    };
+
+    let activeTab = 'requests';
+    let historyFilter = 'all';
+    let historySearch = '';
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.innerText = msg;
+        el.style.display = 'block';
+        clearTimeout(window._adminToastTimer);
+        window._adminToastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
+
+    function formatBDT(num) {
+        return Number(num || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function getUsersDB() {
+        try {
+            return JSON.parse(localStorage.getItem(DB_KEY)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveUsersDB(db) {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function getLifetimeLedger() {
+        try {
+            return JSON.parse(localStorage.getItem(LIFETIME_LEDGER_KEY)) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveLifetimeLedger(list) {
+        // Keep only non-empty entries and preserve lifetime records across sessions
+        const safeList = Array.isArray(list) ? list : [];
+        localStorage.setItem(LIFETIME_LEDGER_KEY, JSON.stringify(safeList));
+    }
+
+    function appendLifetimeEvent(entry) {
+        if (!entry || !entry.uid) return;
+        const ledger = getLifetimeLedger();
+        const idx = ledger.findIndex(x => x.uid === entry.uid);
+        if (idx >= 0) {
+            ledger[idx] = { ...ledger[idx], ...entry };
+        } else {
+            ledger.unshift(entry);
+        }
+        ledger.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        saveLifetimeLedger(ledger);
+    }
+
+    // Sync 7-minute auto-credit deposits in DB so stats & user balances stay consistent
+    function processSevenMinAutoDeposits(db) {
+        const now = Date.now();
+        let changed = false;
+        const dateStr = new Date(now).toLocaleDateString('en-US');
+
+        Object.keys(db).forEach(phone => {
+            const u = db[phone];
+            (u.deposits || []).forEach(d => {
+                const creditAt = d.creditAt || ((d.submittedAt || now) + DEPOSIT_AUTO_MS);
+                if (d.status === 'pending' && now >= creditAt) {
+                    d.status = 'completed';
+                    d.completedAt = creditAt;
+                    d.actionTime = `${d.date || dateStr} (7m Auto-Approved)`;
+                    u.balance = Number((Number(u.balance || 0) + Number(d.amount || 0)).toFixed(2));
+                    u.orders = u.orders || [];
+                    u.orders.unshift({
+                        type: 'deposit',
+                        title: `Nagad Deposit Auto-Credited • Order ${d.orderId || 'N/A'} (TrxID: ${d.trxId})`,
+                        amount: `+৳${formatBDT(d.amount)}`,
+                        status: 'অ্যাকাউন্টিং নিশ্চিত করা হয়েছে (7m Auto)',
+                        date: dateStr
+                    });
+                    changed = true;
+                }
+            });
+        });
+
+        if (changed) {
+            saveUsersDB(db);
+        }
+        return changed;
+    }
+
+    function syncLifetimeLedgerFromUsers(db) {
+        const ledger = getLifetimeLedger();
+        let changed = false;
+
+        Object.keys(db).forEach(phone => {
+            const u = db[phone];
+
+            (u.deposits || []).forEach((d, idx) => {
+                const uid = `dep_${phone}_${d.orderId || d.trxId || idx}_${d.submittedAt || d.date || idx}`;
+                const existing = ledger.find(x => x.uid === uid);
+                if (!existing) {
+                    ledger.unshift({
+                        uid: uid,
+                        kind: 'deposit',
+                        userPhone: phone,
+                        amount: Number(d.amount || 0),
+                        trxId: d.trxId || 'N/A',
+                        orderId: d.orderId || 'N/A',
+                        method: 'Nagad Personal',
+                        date: d.date || new Date().toLocaleDateString('en-US'),
+                        actionTime: d.actionTime || d.date || new Date().toLocaleDateString('en-US'),
+                        status: d.status || 'pending',
+                        timestamp: d.submittedAt || Date.now()
+                    });
+                    changed = true;
+                } else if (existing.status !== d.status || (d.actionTime && existing.actionTime !== d.actionTime)) {
+                    existing.status = d.status;
+                    existing.actionTime = d.actionTime || existing.actionTime;
+                    changed = true;
+                }
+            });
+
+            (u.withdraws || []).forEach((w, idx) => {
+                const uid = `wd_${phone}_${w.number || idx}_${w.requestedAt || w.date || idx}`;
+                const net = typeof w.netAmount === 'number' ? w.netAmount : Number((w.amount * 0.9).toFixed(2));
+                const existing = ledger.find(x => x.uid === uid);
+                if (!existing) {
+                    ledger.unshift({
+                        uid: uid,
+                        kind: 'withdraw',
+                        userPhone: phone,
+                        amount: Number(w.amount || 0),
+                        netAmount: net,
+                        targetNumber: w.number || phone,
+                        method: w.method || 'Nagad',
+                        date: w.date || new Date().toLocaleDateString('en-US'),
+                        actionTime: w.actionTime || w.date || new Date().toLocaleDateString('en-US'),
+                        status: w.status || 'pending',
+                        timestamp: w.requestedAt || Date.now()
+                    });
+                    changed = true;
+                } else if (existing.status !== w.status || (w.actionTime && existing.actionTime !== w.actionTime)) {
+                    existing.status = w.status;
+                    existing.actionTime = w.actionTime || existing.actionTime;
+                    changed = true;
+                }
+            });
+
+            // Capture claims, plan purchases & referral bonuses into permanent lifetime ledger
+            (u.claims || []).forEach((c, idx) => {
+                const uid = `claim_${phone}_${idx}_${c.date || ''}_${c.title || ''}_${c.amount || ''}`;
+                if (!ledger.some(x => x.uid === uid)) {
+                    ledger.unshift({
+                        uid: uid,
+                        kind: 'activity',
+                        userPhone: phone,
+                        title: c.title || 'Claim / Bonus',
+                        amountLabel: c.amount || '+৳0',
+                        status: 'completed',
+                        date: c.date || new Date().toLocaleDateString('en-US'),
+                        actionTime: c.date || new Date().toLocaleDateString('en-US'),
+                        timestamp: Date.now() - idx
+                    });
+                    changed = true;
+                }
+            });
+        });
+
+        ledger.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        if (changed) {
+            saveLifetimeLedger(ledger);
+        }
+        return ledger;
+    }
+
+    function updateLedgerEntryStatus(matchPredicate, newStatus, actionTimeStr) {
+        const ledger = getLifetimeLedger();
+        let updated = false;
+        ledger.forEach(item => {
+            if (matchPredicate(item)) {
+                item.status = newStatus;
+                item.actionTime = actionTimeStr;
+                updated = true;
+            }
+        });
+        if (updated) {
+            saveLifetimeLedger(ledger);
+        }
+    }
+
+    function sendAdminEventToBackend(userId, type, amount) {
+        if (!navigator.onLine) return;
+        fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'add_transaction',
+                portal_url: PORTAL_BASE_URL,
+                user_id: userId,
+                type: type,
+                amount: parseFloat(amount)
+            })
+        })
+        .then(res => res.json())
+        .then(data => console.log('Admin backend sync:', data))
+        .catch(() => {});
+    }
+
+    function updateConnectivityBadge() {
+        const el = document.getElementById('syncStatusText');
+        if (!el) return;
+        el.innerText = navigator.onLine
+            ? '24/7 Live • millchocolatecom.vercel.app'
+            : '24/7 Live • Offline Local Ledger';
+    }
+
+    function getConfig() {
+        try {
+            return { ...DEFAULT_CONFIG, ...(JSON.parse(localStorage.getItem(CONFIG_KEY)) || {}) };
+        } catch (e) {
+            return { ...DEFAULT_CONFIG };
+        }
+    }
+
+    function saveConfig(cfg) {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify({ ...cfg, portalUrl: PORTAL_BASE_URL }));
+    }
+
+    function unlockAdmin() {
+        const input = document.getElementById('adminPasswordInput').value.trim();
+        if (input !== ADMIN_CODE) {
+            showToast('Wrong password! Try again.');
+            return;
+        }
+        document.getElementById('gateScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+        updateConnectivityBadge();
+        syncAndRender();
+        showToast('Connected to Hershey\'s Portal!');
+    }
+
+    function lockAdmin() {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('dashboardScreen').style.display = 'none';
+        document.getElementById('gateScreen').style.display = 'flex';
+        showToast('Admin locked');
+    }
+
+    function switchAdminTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        const btn = document.getElementById('tab-' + tab);
+        if (btn) btn.classList.add('active');
+        syncAndRender();
+    }
+
+    function setHistoryFilter(type) {
+        historyFilter = type;
+        syncAndRender();
+    }
+
+    function handleHistorySearch(val) {
+        historySearch = val.trim();
+        renderHistoryListOnly();
+    }
+
+    function syncAndRender() {
+        updateConnectivityBadge();
+        const db = getUsersDB();
+        processSevenMinAutoDeposits(db);
+        syncLifetimeLedgerFromUsers(db);
+        renderDashboard();
+    }
+
+    function renderHistoryListOnly() {
+        const listEl = document.getElementById('historyRecordsList');
+        if (!listEl) return;
+
+        let logs = getLifetimeLedger();
+
+        if (historyFilter !== 'all') {
+            logs = logs.filter(item => item.kind === historyFilter);
+        }
+
+        if (historySearch !== '') {
+            logs = logs.filter(item =>
+                (item.userPhone && item.userPhone.includes(historySearch)) ||
+                (item.targetNumber && item.targetNumber.includes(historySearch)) ||
+                (item.trxId && item.trxId.toLowerCase().includes(historySearch.toLowerCase())) ||
+                (item.orderId && item.orderId.toLowerCase().includes(historySearch.toLowerCase())) ||
+                (item.title && item.title.toLowerCase().includes(historySearch.toLowerCase()))
+            );
+        }
+
+        if (logs.length === 0) {
+            listEl.innerHTML = '<div class="item-card sub-meta">কোনো লেনদেনের রেকর্ড পাওয়া যায়নি।</div>';
+            return;
+        }
+
+        listEl.innerHTML = logs.map(item => {
+            let statusClass = 'status-pending';
+            let statusText = 'Pending (7m Auto)';
+            if (item.status === 'completed') {
+                statusClass = 'status-completed';
+                statusText = 'Approved';
+            } else if (item.status === 'rejected') {
+                statusClass = 'status-rejected';
+                statusText = 'Rejected / Failed';
+            }
+
+            if (item.kind === 'deposit') {
+                return `
+                    <div class="item-card" style="border-left: 3px solid ${item.status === 'rejected' ? '#ef4444' : '#34d399'};">
+                        <div class="row-between">
+                            <div>
+                                <span style="font-size:11px; color:${item.status === 'rejected' ? '#f87171' : '#34d399'}; font-weight:700;">LIFETIME DEPOSIT</span>
+                                <div style="font-weight:700; color:#ffffff; font-size:14px;">Member: ${item.userPhone}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="color:${item.status === 'rejected' ? '#f87171' : '#34d399'}; font-weight:700; font-size:15px;">+৳${formatBDT(item.amount)}</div>
+                                <span class="badge-status ${statusClass}">${statusText}</span>
+                            </div>
+                        </div>
+                        <div class="sub-meta">
+                            Order: <strong style="color:#fde68a;">${item.orderId || 'N/A'}</strong> • TrxID: <strong style="color:#fde68a;">${item.trxId}</strong><br>
+                            সময়/তারিখ: ${item.actionTime || item.date}
+                        </div>
+                    </div>
+                `;
+            } else if (item.kind === 'withdraw') {
+                return `
+                    <div class="item-card" style="border-left: 3px solid #fbbf24;">
+                        <div class="row-between">
+                            <div>
+                                <span style="font-size:11px; color:#fbbf24; font-weight:700;">LIFETIME WITHDRAW (${item.method})</span>
+                                <div style="font-weight:700; color:#ffffff; font-size:14px;">Member: ${item.userPhone}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="color:#f87171; font-weight:700; font-size:15px;">-৳${formatBDT(item.amount)}</div>
+                                <span class="badge-status ${statusClass}">${statusText}</span>
+                            </div>
+                        </div>
+                        <div class="sub-meta">
+                            পেমেন্ট নাম্বার: <strong style="color:#fde68a;">${item.targetNumber}</strong> (Net: ৳${formatBDT(item.netAmount)})<br>
+                            সময়/তারিখ: ${item.actionTime || item.date}
+                        </div>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="item-card" style="border-left: 3px solid #a78bfa;">
+                        <div class="row-between">
+                            <div>
+                                <span style="font-size:11px; color:#c4b5fd; font-weight:700;">LIFETIME CLAIM / REFERRAL / ADMIN</span>
+                                <div style="font-weight:700; color:#ffffff; font-size:13.5px;">${item.title}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="color:#34d399; font-weight:700; font-size:14px;">${item.amountLabel || ''}</div>
+                                <span class="badge-status status-completed">Recorded</span>
+                            </div>
+                        </div>
+                        <div class="sub-meta">
+                            Member: <strong style="color:#fde68a;">${item.userPhone}</strong> • সময়/তারিখ: ${item.actionTime || item.date}
+                        </div>
+                    </div>
+                `;
+            }
+        }).join('');
+    }
+
+    function renderDashboard() {
+        const db = getUsersDB();
+        const phones = Object.keys(db);
+        const ledger = getLifetimeLedger();
+
+        let pendingDep = 0;
+        let pendingWd = 0;
+
+        phones.forEach(p => {
+            const u = db[p];
+            (u.deposits || []).forEach(d => {
+                if (d.status === 'pending') pendingDep++;
+            });
+            (u.withdraws || []).forEach(w => {
+                if (w.status === 'pending') pendingWd++;
+            });
+        });
+
+        const totalApprovedDep = ledger
+            .filter(x => x.kind === 'deposit' && x.status === 'completed')
+            .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+        const totalApprovedWd = ledger
+            .filter(x => x.kind === 'withdraw' && x.status === 'completed')
+            .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+        document.getElementById('statUsers').innerText = phones.length;
+        document.getElementById('statPendingAll').innerText = pendingDep + pendingWd;
+        document.getElementById('statTotalDep').innerText = '৳' + formatBDT(totalApprovedDep);
+        document.getElementById('statTotalWd').innerText = '৳' + formatBDT(totalApprovedWd);
+
+        const container = document.getElementById('adminViewContainer');
+
+        if (activeTab === 'requests') {
+            let html = '<div class="section-heading">Pending Deposit Requests (Auto-Credits in 7m if Not Rejected)</div>';
+            let depList = '';
+
+            phones.forEach(p => {
+                const u = db[p];
+                (u.deposits || []).forEach((d, idx) => {
+                    if (d.status === 'pending') {
+                        const creditAt = d.creditAt || ((d.submittedAt || Date.now()) + DEPOSIT_AUTO_MS);
+                        const remSec = Math.max(0, Math.floor((creditAt - Date.now()) / 1000));
+                        const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+                        const ss = String(remSec % 60).padStart(2, '0');
+                        depList += `
+                            <div class="item-card">
+                                <div class="row-between">
+                                    <strong>${p}</strong>
+                                    <span style="color:#34d399; font-weight:700;">+৳${formatBDT(d.amount)}</span>
+                                </div>
+                                <div class="sub-meta">
+                                    Order: <strong>${d.orderId || 'N/A'}</strong> • TrxID: <strong>${d.trxId}</strong><br>
+                                    Auto-credit in: <strong style="color:#fde68a;">${mm}:${ss}</strong> • Date: ${d.date}
+                                </div>
+                                <div class="btn-row">
+                                    <button class="btn-approve" onclick="handleDepositAction('${p}', ${idx}, true)">Approve Now</button>
+                                    <button class="btn-reject" onclick="handleDepositAction('${p}', ${idx}, false)">Reject (Fail)</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            });
+
+            html += depList || '<div class="item-card sub-meta">No pending deposit requests.</div>';
+
+            html += '<div class="section-heading">Pending Withdrawal Requests</div>';
+            let wdList = '';
+
+            phones.forEach(p => {
+                const u = db[p];
+                (u.withdraws || []).forEach((w, idx) => {
+                    if (w.status === 'pending') {
+                        const net = typeof w.netAmount === 'number' ? w.netAmount : (w.amount * 0.9);
+                        wdList += `
+                            <div class="item-card">
+                                <div class="row-between">
+                                    <strong>${p} (${w.method})</strong>
+                                    <span style="color:#fbbf24; font-weight:700;">৳${formatBDT(w.amount)} (Net ৳${formatBDT(net)})</span>
+                                </div>
+                                <div class="sub-meta">Account: <strong>${w.number}</strong> • Date: ${w.date}</div>
+                                <div class="btn-row">
+                                    <button class="btn-approve" onclick="handleWithdrawAction('${p}', ${idx}, true)">Approve</button>
+                                    <button class="btn-reject" onclick="handleWithdrawAction('${p}', ${idx}, false)">Reject & Refund</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            });
+
+            html += wdList || '<div class="item-card sub-meta">No pending withdrawal requests.</div>';
+            container.innerHTML = html;
+
+        } else if (activeTab === 'history') {
+            container.innerHTML = `
+                <div class="section-heading" style="margin-top:0;">সারাজীবনের ডিপোজিট, উত্তোলন ও কার্যক্রমের রেকর্ড</div>
+                <input type="text" class="dark-input" placeholder="নাম্বার, Order ID, TrxID বা বিবরণ দিয়ে খুঁজুন..." value="${historySearch}" oninput="handleHistorySearch(this.value)">
+                <div class="filter-row">
+                    <button class="filter-pill ${historyFilter === 'all' ? 'active' : ''}" onclick="setHistoryFilter('all')">সবগুলো (All)</button>
+                    <button class="filter-pill ${historyFilter === 'deposit' ? 'active' : ''}" onclick="setHistoryFilter('deposit')">ডিপোজিট</button>
+                    <button class="filter-pill ${historyFilter === 'withdraw' ? 'active' : ''}" onclick="setHistoryFilter('withdraw')">উত্তোলন</button>
+                    <button class="filter-pill ${historyFilter === 'activity' ? 'active' : ''}" onclick="setHistoryFilter('activity')">ক্লেইম/রেফার</button>
+                </div>
+                <div id="historyRecordsList"></div>
+            `;
+            renderHistoryListOnly();
+
+        } else if (activeTab === 'users') {
+            if (phones.length === 0) {
+                container.innerHTML = '<div class="item-card sub-meta">No users registered yet.</div>';
+                return;
+            }
+            container.innerHTML = phones.map(p => {
+                const u = db[p];
+                const plansCount = Object.keys(u.activePlans || {}).length;
+
+                const userDepTotal = ledger
+                    .filter(x => x.kind === 'deposit' && x.userPhone === p && x.status === 'completed')
+                    .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+                const userWdTotal = ledger
+                    .filter(x => x.kind === 'withdraw' && x.userPhone === p && x.status === 'completed')
+                    .reduce((sum, x) => sum + Number(x.amount || 0), 0);
+
+                return `
+                    <div class="item-card">
+                        <div class="row-between">
+                            <div>
+                                <div style="font-weight:700; color:#fde68a; font-size:15px;">${p}</div>
+                                <div class="sub-meta">
+                                    Active Plans: ${plansCount} • Ref: ${u.refCode || 'N/A'}<br>
+                                    মোট ডিপোজিট: <span style="color:#34d399;">৳${formatBDT(userDepTotal)}</span> • মোট উত্তোলন: <span style="color:#f87171;">৳${formatBDT(userWdTotal)}</span>
+                                </div>
+                            </div>
+                            <div style="font-size:16px; font-weight:700; color:#34d399;">৳${formatBDT(u.balance)}</div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:10px;">
+                            <input type="number" id="bal-input-${p}" class="dark-input" placeholder="+/- Amount (e.g. 200 or -100)" style="margin:0; flex:1;">
+                            <button class="btn-approve" style="flex:0 0 auto; padding:0 14px;" onclick="updateUserBalance('${p}')">Apply</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+        } else {
+            const cfg = getConfig();
+            container.innerHTML = `
+                <div class="item-card">
+                    <div class="section-heading" style="margin-top:0;">Connected Portal Settings</div>
+
+                    <label class="field-label">Connected Portal URL</label>
+                    <input type="text" class="dark-input" value="${PORTAL_BASE_URL}" readonly>
+
+                    <label class="field-label">Nagad Personal Number</label>
+                    <input type="text" id="cfgNagad" class="dark-input" value="${cfg.nagadNumber}">
+
+                    <label class="field-label">Signup Bonus (৳)</label>
+                    <input type="number" id="cfgSignup" class="dark-input" value="${cfg.signupBonus}">
+
+                    <label class="field-label">First-Time Plan Bonus (৳)</label>
+                    <input type="number" id="cfgPlan" class="dark-input" value="${cfg.firstPlanBonus}">
+
+                    <button class="btn-gold" onclick="savePortalSettings()">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    function getCurrentDateTime() {
+        const now = new Date();
+        return now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function handleDepositAction(phone, idx, approve) {
+        const db = getUsersDB();
+        const u = db[phone];
+        if (!u || !u.deposits[idx]) return;
+        const dep = u.deposits[idx];
+        if (dep.status !== 'pending') return;
+
+        const dateStr = new Date().toLocaleDateString('en-US');
+        const fullTime = getCurrentDateTime();
+        const actionStr = `${dep.date} (${approve ? 'Approved' : 'Rejected'}: ${fullTime})`;
+
+        if (approve) {
+            dep.status = 'completed';
+            dep.actionTime = actionStr;
+            u.balance = Number((Number(u.balance || 0) + Number(dep.amount)).toFixed(2));
+            u.orders = u.orders || [];
+            u.orders.unshift({
+                type: 'deposit',
+                title: `Deposit Approved by Admin (TrxID: ${dep.trxId})`,
+                amount: `+৳${formatBDT(dep.amount)}`,
+                status: 'অ্যাকাউন্টিং নিশ্চিত করা হয়েছে (Admin Approved)',
+                date: dateStr
+            });
+            updateLedgerEntryStatus(
+                item => item.kind === 'deposit' && item.userPhone === phone && item.trxId === dep.trxId && item.status === 'pending',
+                'completed',
+                actionStr
+            );
+            sendAdminEventToBackend(phone, 'admin_deposit_approve', dep.amount);
+            showToast(`Deposit of ৳${formatBDT(dep.amount)} approved for ${phone}`);
+        } else {
+            dep.status = 'rejected';
+            dep.rejectedByAdmin = true;
+            dep.rejectReason = 'অ্যাডমিন আপনার ডিপোজিট রিকোয়েস্ট ফেল/রিজেক্ট করেছেন।';
+            dep.actionTime = actionStr;
+            u.orders = u.orders || [];
+            u.orders.unshift({
+                type: 'deposit',
+                title: `Deposit Failed (Admin Rejected) • TrxID: ${dep.trxId}`,
+                amount: `৳0`,
+                status: 'রিজেক্ট করা হয়েছে (Admin Rejected)',
+                date: dateStr
+            });
+            updateLedgerEntryStatus(
+                item => item.kind === 'deposit' && item.userPhone === phone && item.trxId === dep.trxId && item.status === 'pending',
+                'rejected',
+                actionStr
+            );
+            showToast(`Deposit rejected for ${phone} (Shows in Red)`);
+        }
+
+        saveUsersDB(db);
+        syncAndRender();
+    }
+
+    function handleWithdrawAction(phone, idx, approve) {
+        const db = getUsersDB();
+        const u = db[phone];
+        if (!u || !u.withdraws[idx]) return;
+        const wd = u.withdraws[idx];
+        if (wd.status !== 'pending') return;
+
+        const dateStr = new Date().toLocaleDateString('en-US');
+        const fullTime = getCurrentDateTime();
+        const actionStr = `${wd.date} (${approve ? 'Approved' : 'Rejected'}: ${fullTime})`;
+
+        if (approve) {
+            wd.status = 'completed';
+            wd.actionTime = actionStr;
+            u.orders = u.orders || [];
+            u.orders.unshift({
+                type: 'withdraw',
+                title: `Withdrawal Approved (${wd.method} • ${wd.number})`,
+                amount: `-৳${formatBDT(wd.amount)}`,
+                status: 'Approved',
+                date: dateStr
+            });
+            updateLedgerEntryStatus(
+                item => item.kind === 'withdraw' && item.userPhone === phone && item.targetNumber === wd.number && item.status === 'pending',
+                'completed',
+                actionStr
+            );
+            sendAdminEventToBackend(phone, 'admin_withdraw_approve', wd.amount);
+            showToast(`Withdrawal approved for ${phone}`);
+        } else {
+            wd.status = 'rejected';
+            wd.actionTime = actionStr;
+            u.balance = Number((Number(u.balance || 0) + Number(wd.amount)).toFixed(2));
+            u.orders = u.orders || [];
+            u.orders.unshift({
+                type: 'withdraw',
+                title: `Withdrawal Rejected & Refunded (${wd.method})`,
+                amount: `+৳${formatBDT(wd.amount)}`,
+                status: 'Refunded',
+                date: dateStr
+            });
+            updateLedgerEntryStatus(
+                item => item.kind === 'withdraw' && item.userPhone === phone && item.targetNumber === wd.number && item.status === 'pending',
+                'rejected',
+                actionStr
+            );
+            showToast(`Rejected & refunded ৳${formatBDT(wd.amount)} to ${phone}`);
+        }
+
+        saveUsersDB(db);
+        syncAndRender();
+    }
+
+    function updateUserBalance(phone) {
+        const val = parseFloat(document.getElementById(`bal-input-${phone}`).value);
+        if (isNaN(val) || val === 0) {
+            showToast('Enter a valid non-zero amount!');
+            return;
+        }
+        const db = getUsersDB();
+        const u = db[phone];
+        if (!u) return;
+
+        u.balance = Number(Math.max(0, Number(u.balance || 0) + val).toFixed(2));
+        u.orders = u.orders || [];
+        const dateStr = new Date().toLocaleDateString('en-US');
+        const label = val > 0 ? 'Admin Balance Credit' : 'Admin Balance Adjustment';
+        const amtStr = `${val > 0 ? '+' : ''}৳${formatBDT(val)}`;
+
+        u.orders.unshift({
+            type: 'claim',
+            title: label,
+            amount: amtStr,
+            status: 'Updated by Admin',
+            date: dateStr
+        });
+
+        appendLifetimeEvent({
+            uid: `admin_bal_${phone}_${Date.now()}`,
+            kind: 'activity',
+            userPhone: phone,
+            title: `${label} (${amtStr})`,
+            amountLabel: amtStr,
+            status: 'completed',
+            date: dateStr,
+            actionTime: getCurrentDateTime(),
+            timestamp: Date.now()
+        });
+
+        saveUsersDB(db);
+        sendAdminEventToBackend(phone, 'admin_balance_adjust', val);
+        syncAndRender();
+        showToast(`${phone} balance updated to ৳${formatBDT(u.balance)}`);
+    }
+
+    function savePortalSettings() {
+        const nagadNumber = document.getElementById('cfgNagad').value.trim();
+        const signupBonus = parseFloat(document.getElementById('cfgSignup').value);
+        const firstPlanBonus = parseFloat(document.getElementById('cfgPlan').value);
+
+        if (!nagadNumber || isNaN(signupBonus) || isNaN(firstPlanBonus)) {
+            showToast('Please enter valid settings!');
+            return;
+        }
+
+        saveConfig({ nagadNumber, signupBonus, firstPlanBonus });
+        showToast('Settings saved & synced with main portal!');
+    }
+
+    setInterval(() => {
+        if (document.getElementById('dashboardScreen').style.display === 'block') {
+            syncAndRender();
+        }
+    }, 3000);
+
+    window.addEventListener('storage', function(e) {
+        if (e.key === DB_KEY || e.key === CONFIG_KEY || e.key === LIFETIME_LEDGER_KEY) {
+            if (document.getElementById('dashboardScreen').style.display === 'block') {
+                syncAndRender();
+            }
+        }
+    });
+
+    window.addEventListener('online', updateConnectivityBadge);
+    window.addEventListener('offline', updateConnectivityBadge);
+</script>
+</body>
+</html>

@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hershey's Milk Chocolate - Global Chocolate Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0e0705;
+            --card-dark: #1d0e0a;
+            --surface-dark: #2a140e;
+            --primary-gradient: linear-gradient(135deg, #c26d1f 0%, #78350f 100%);
+            --choco-gradient: linear-gradient(150deg, #1b0b07 0%, #38150c 55%, #120704 100%);
+            --gold-gradient: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            --dark-cocoa-grad: linear-gradient(135deg, #1a0c08 0%, #3d180e 50%, #140805 100%);
+            --text-dark: #1c1917;
+            --text-muted: #78716c;
+            --accent-gold: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #070302;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            background-color: #f8f3ef;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+            padding-bottom: 86px;
+        }
+
+        /* ================= AUTHENTICATION SCREEN ================= */
+        .auth-wrapper {
+            background: radial-gradient(circle at top, #4d1b0f 0%, var(--bg-dark) 80%);
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 18px 16px 32px 16px;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            width: 100%;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.7);
+            border: 2px solid #d97706;
+            margin: auto 0;
+        }
+
+        .auth-hero-banner {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            background: var(--dark-cocoa-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 3px solid #d97706;
+        }
+
+        .auth-hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .auth-hero-badge {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            background: rgba(20, 9, 5, 0.92);
+            border: 1px solid #f59e0b;
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 50px;
+            z-index: 2;
+        }
+
+        .auth-hero-live {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: #78350f;
+            border: 1px solid #fbbf24;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            z-index: 2;
+        }
+
+        .auth-form-body {
+            padding: 20px 22px 24px 22px;
+        }
+
+        .auth-title {
+            text-align: center;
+            font-size: 21px;
+            font-weight: 700;
+            color: #2b1008;
+            margin-bottom: 3px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .bonus-pill {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #d97706;
+            color: #78350f;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0 auto 16px auto;
+            width: fit-content;
+            text-align: center;
+        }
+
+        .form-group { margin-bottom: 14px; }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #44403c;
+            margin-bottom: 5px;
+        }
+
+        .phone-input-group {
+            display: flex;
+            border: 1.5px solid #d6d3d1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .phone-input-group:focus-within {
+            border-color: #b45309;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+        }
+
+        .country-code {
+            background: #fafaf9;
+            padding: 11px 13px;
+            font-weight: 700;
+            color: #44403c;
+            border-right: 1.5px solid #d6d3d1;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d6d3d1;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .phone-input-group .form-input { border: none; border-radius: 0; box-shadow: none; }
+        .form-input:focus { border-color: #b45309; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14); }
+
+        .amount-input-wrap {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-all-amount {
+            background: var(--gold-gradient);
+            color: #1b0b07;
+            border: none;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+        }
+
+        .btn-all-amount:active {
+            transform: scale(0.97);
+        }
+
+        .captcha-row { display: flex; gap: 10px; align-items: center; }
+
+        .captcha-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            min-width: 118px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 3px;
+            color: #78350f;
+            font-style: italic;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            padding: 13px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(120, 53, 15, 0.35);
+            margin-top: 6px;
+        }
+
+        .btn-primary:active { transform: scale(0.98); }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 16px;
+            padding-top: 13px;
+            border-top: 1px solid #f5f5f4;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .auth-switch a {
+            color: #b45309;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ================= MODALS ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            background: rgba(8, 3, 2, 0.88);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .notice-modal {
+            background: #ffffff;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            animation: popIn 0.22s ease-out;
+            border: 1.5px solid #f59e0b;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .notice-banner {
+            background: var(--choco-gradient);
+            padding: 18px 15px;
+            color: white;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid #f59e0b;
+        }
+
+        .notice-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.95);
+            color: #1c1917;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+        }
+
+        .notice-badge {
+            background: #f59e0b;
+            color: #1b0b07;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .notice-body {
+            padding: 18px 20px;
+            text-align: center;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .notice-list {
+            list-style: none;
+            font-size: 13.5px;
+            line-height: 1.9;
+            color: #44403c;
+            margin: 10px 0 16px 0;
+            text-align: left;
+        }
+
+        .btn-telegram {
+            display: block;
+            width: 100%;
+            background: #24a1de;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+
+        .confirm-modal-card {
+            background: #1d0e0a;
+            color: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            width: 100%;
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+            animation: popIn 0.2s ease-out;
+        }
+
+        .confirm-summary-box {
+            background: #2c150f;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 14px;
+            padding: 14px;
+            margin: 14px 0 18px 0;
+        }
+
+        .confirm-btns {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 10px;
+        }
+
+        .btn-cancel-modal {
+            background: #3d1d14;
+            color: #f5f5f4;
+            border: 1px solid #78350f;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        /* ================= PAGES & HEADERS ================= */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .top-header-dark {
+            background: var(--choco-gradient);
+            color: white;
+            padding: 18px 18px 24px 18px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            border-bottom: 2px solid rgba(245, 158, 11, 0.4);
+            box-shadow: 0 12px 26px rgba(27, 11, 7, 0.35);
+        }
+
+        .top-bar {
+            background: var(--bg-dark);
+            color: white;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+        }
+
+        .top-bar.choco {
+            background: var(--choco-gradient);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        .back-btn {
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        .live-status-bar {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+        }
+
+        .live-dot-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #fde68a;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            background-color: #f59e0b;
+            border-radius: 50%;
+            animation: pulseLive 1.5s infinite;
+        }
+
+        @keyframes pulseLive {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); }
+            70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .wallet-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            border-radius: 18px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .wallet-label { font-size: 12.5px; color: #fde68a; opacity: 0.9; }
+        .wallet-amount {
+            font-size: 31px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 2px 0 12px 0;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 11px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #1b0b07;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-cream {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* ================= UNIQUE HD CHOCOLATE PLAN CARDS ================= */
+        .section-padding { padding: 14px; }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2b1008;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hd-plan-card {
+            background: linear-gradient(180deg, #231009 0%, #160905 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            border: 1.5px solid #d97706;
+            box-shadow: 0 14px 28px rgba(27, 11, 7, 0.35);
+            color: #fffbeb;
+        }
+
+        .product-photo-stage {
+            position: relative;
+            height: 225px;
+            width: 100%;
+            background: radial-gradient(circle at center, #4a1e0e 0%, #1a0b06 85%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 12px 12px 12px;
+            border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+            overflow: hidden;
+        }
+
+        .product-photo-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s ease;
+        }
+
+        .hd-plan-card:hover .product-photo-stage img {
+            transform: scale(1.03);
+        }
+
+        .banner-top-tags {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .tag-choco-brand {
+            background: rgba(20, 9, 5, 0.95);
+            border: 1.5px solid #f59e0b;
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .tag-live-24 {
+            background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+            border: 1.5px solid #fbbf24;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .plan-body-box { padding: 15px 16px 17px 16px; }
+
+        .plan-title-line {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .plan-name-hd {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .plan-desc-hd {
+            font-size: 11.5px;
+            color: #fbbf24;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .badge-status {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-ready-buy {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1.5px solid #f59e0b;
+            color: #fde68a;
+        }
+
+        .badge-purchased {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #34d399;
+            color: #6ee7b7;
+        }
+
+        .plan-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 11px 0 14px 0;
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+            margin-bottom: 14px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .metric-label { color: #e7e5e4; font-weight: 500; }
+        .metric-val { font-weight: 700; color: #ffffff; font-size: 15px; }
+        .metric-val.emerald { color: #34d399; }
+        .metric-val.amber { color: #fbbf24; }
+
+        .btn-confirm-plan {
+            width: 100%;
+            background: var(--gold-gradient);
+            color: #1b0b07;
+            border: none;
+            padding: 13px 14px;
+            border-radius: 999px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-claim-now {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            border: none;
+            padding: 13px 14px;
+            border-radius: 999px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-claim-wait {
+            width: 100%;
+            background: #2e150e;
+            color: #e7e5e4;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 13px 14px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: not-allowed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-done-25d {
+            width: 100%;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid #10b981;
+            padding: 12px 14px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* ================= HISTORY TABS & PAYMENT VERIFY CARD ================= */
+        .history-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .hist-tab-btn {
+            background: #ffffff;
+            border: 1.5px solid #e7e5e4;
+            color: #44403c;
+            padding: 8px 4px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .hist-tab-btn.active {
+            background: var(--choco-gradient);
+            color: #fde68a;
+            border-color: #d97706;
+        }
+
+        .verify-receipt-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1.5px solid #e7e5e4;
+            box-shadow: 0 6px 16px rgba(27, 11, 7, 0.08);
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .verify-receipt-card.is-rejected {
+            border-color: #ef4444;
+            background: #fff5f5;
+        }
+
+        .verify-top-actions {
+            padding: 12px 14px 0 14px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-refresh-status {
+            background: #ffffff;
+            border: 1.5px solid #d6d3d1;
+            color: #1c1917;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-refresh-status:active { transform: scale(0.97); }
+
+        .verify-green-banner {
+            background: #0b6b3a;
+            color: #ffffff;
+            padding: 12px 14px;
+            margin: 10px 14px 0 14px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verify-green-banner.rejected-banner {
+            background: #dc2626;
+        }
+
+        .verify-center-head {
+            text-align: center;
+            padding: 16px 16px 8px 16px;
+        }
+
+        .verify-check-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .verify-check-circle.pending {
+            background: #fef3c7;
+            color: #b45309;
+            border: 2px solid #f59e0b;
+        }
+
+        .verify-check-circle.completed {
+            background: #d1fae5;
+            color: #047857;
+            border: 2px solid #10b981;
+        }
+
+        .verify-check-circle.rejected {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 2px solid #ef4444;
+        }
+
+        .verify-title-text.rejected {
+            color: #dc2626;
+        }
+
+        .verify-detail-table {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 14px 14px 14px;
+        }
+
+        .verify-receipt-card.is-rejected .verify-detail-table {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .verify-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px dashed #e5e7eb;
+            font-size: 12.5px;
+            gap: 8px;
+        }
+
+        .verify-row:last-child { border-bottom: none; }
+
+        .status-pill-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-pill-completed {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-pill-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #f87171;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ================= TEAM & ACCOUNT ================= */
+        .team-page-bg {
+            background-color: var(--bg-dark);
+            min-height: calc(100vh - 65px);
+            color: white;
+            padding: 16px;
+        }
+
+        .dark-box {
+            background: var(--card-dark);
+            border: 1px solid rgba(245, 158, 11, 0.18);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .commission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .comm-val { font-size: 19px; font-weight: 700; }
+
+        .team-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .menu-item, .ref-link-box {
+            background: white;
+            border-radius: 14px;
+            padding: 15px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 10px rgba(27, 11, 7, 0.06);
+            border: 1px solid #f0e6de;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .menu-item-title {
+            font-weight: 600;
+            font-size: 14.5px;
+            color: #292524;
+        }
+
+        .ref-url {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            word-break: break-all;
+            margin-top: 3px;
+        }
+
+        .white-card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(27, 11, 7, 0.06);
+            border: 1px solid #f0e6de;
+        }
+
+        .amount-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .preset-btn {
+            background: #fafaf9;
+            border: 1.5px solid #e7e5e4;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: #292524;
+            cursor: pointer;
+        }
+
+        .preset-btn.active {
+            border-color: #d97706;
+            background: #fffbeb;
+            color: #b45309;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .tax-summary-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 12.5px;
+            color: #78350f;
+        }
+
+        .tax-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .tax-line:last-child {
+            margin-bottom: 0;
+            padding-top: 6px;
+            border-top: 1px dashed #d97706;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #1b0b07;
+        }
+
+        .btn-orange {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .method-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1.5px solid #e7e5e4;
+            border-radius: 12px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .method-option.active-method {
+            border-color: #d97706;
+            background: #fffbeb;
+        }
+
+        .instruction-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .copy-number-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1.5px dashed #b45309;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin-top: 4px;
+            color: #92400e;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= BOTTOM NAV & TOAST ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: #140805;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 9px 0;
+            border-top: 1px solid rgba(245, 158, 11, 0.25);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #a8a29e;
+            cursor: pointer;
+            font-weight: 600;
+            gap: 3px;
+        }
+
+        .nav-item i { font-size: 17px; }
+        .nav-item.active { color: #f59e0b; }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1b0b07;
+            border: 1.5px solid #f59e0b;
+            color: #fffbeb;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast">Notification</div>
+
+<!-- ================= AUTHENTICATION SCREEN ================= -->
+<div class="auth-wrapper" id="authScreen">
+    <div class="auth-card" id="loginBox">
+        <div class="auth-hero-banner">
+            <span class="auth-hero-badge"><i class="fas fa-crown" style="color:#fbbf24;"></i> HERSHEY'S</span>
+            <span class="auth-hero-live">● 24/7 LIVE</span>
+            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT6C_XMpPT3M1sWqDRT-zT_L0FUjBiiS1c2YzmBQHJEcHpMxqwkmh8h01QkegrB_cUEiCqHN2eUeBXS3qI" alt="Hershey's Milk Chocolate Bar">
+        </div>
+
+        <div class="auth-form-body">
+            <h2 class="auth-title">Hershey's Milk Chocolate</h2>
+            <p class="auth-subtitle">Sign in with your registered phone & password.</p>
+
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <div class="phone-input-group">
+                    <span class="country-code">+880</span>
+                    <input type="tel" id="loginPhone" class="form-input" placeholder="017XXXXXXXX" maxlength="14" autocomplete="tel">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" id="loginPass" class="form-input" placeholder="Enter your password" autocomplete="current-password">
+            </div>
+
+            <button class="btn-primary" onclick="handleLogin()">Sign In</button>
+
+            <div class="auth-switch">
+                New to Hershey's? <a onclick="toggleAuth('register')">Create Account (+৳50 Bonus)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-card" id="registerBox" style="display: none;">
+        <div class="auth-hero-banner">
+            <span class="auth-hero-badge"><i class="fas fa-crown" style="color:#fbbf24;"></i> HERSHEY'S</span>
+            <span class="auth-hero-live">🎁 +৳50 SIGNUP</span>
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQVvxgnZ5JSvdimY6TAxjsKVPEVZmX9h3HujLZpDRVkK1wRWZFmfveN9kWhnnujOk6QbWgiTe17CIi5yWE" alt="Luxury Chocolate Assortment">
+        </div>
+
+        <div class="auth-form-body">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Hershey's Milk Chocolate Global Portal.</p>
+            <div class="bonus-pill">🎁 +৳50 Signup • One-Time +৳100 First Plan Bonus!</div>
+
+            <div class="form-group">
+                <label class="form-label">Phone Number (11 digits)</label>
+                <div class="phone-input-group">
+                    <span class="country-code">+880</span>
+                    <input type="tel" id="regPhone" class="form-input" placeholder="017XXXXXXXX" maxlength="14" autocomplete="tel">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Captcha (Auto-Refreshes)</label>
+                <div class="captcha-row">
+                    <input type="text" id="regCaptchaInput" class="form-input" placeholder="Enter captcha" maxlength="4" style="text-transform: uppercase;">
+                    <div class="captcha-box" id="captchaDisplay" onclick="generateCaptcha()" title="Auto-changes & click to refresh">
+                        <span id="captchaCodeText">HC84</span>
+                        <i class="fas fa-sync-alt" style="font-size:12px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password (min 4 characters)</label>
+                <input type="password" id="regPass" class="form-input" placeholder="Create password" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Referral Code (Optional)</label>
+                <input type="text" id="regRef" class="form-input" placeholder="Enter referral code">
+            </div>
+
+            <button class="btn-primary" onclick="handleRegister()">Sign Up & Get ৳50</button>
+
+            <div class="auth-switch">
+                Already have an account? <a onclick="toggleAuth('login')">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= URGENT NOTICE MODAL ================= -->
+<div class="modal-overlay" id="noticeModal">
+    <div class="notice-modal">
+        <div class="notice-banner">
+            <button class="notice-close" onclick="closeNotice()">✕</button>
+            <span class="notice-badge">24/7 LIVE IMPORTED CHOCOLATE PORTAL</span>
+            <h2 style="font-size: 19px; letter-spacing: 0.5px; color: #fde047;">Hershey's Milk Chocolate</h2>
+            <p style="font-size: 11.5px; opacity: 0.92;">Authentic Cocoa Collection & 24h Live Claim Portal</p>
+        </div>
+        <div class="notice-body">
+            <h3 style="font-size: 18px; margin-bottom: 6px;">Important Notice</h3>
+            <p style="font-weight: 600; color: #92400e; font-size: 13px;">🍫 Hershey's Milk Chocolate | 24/7 Live Chocolate Plans</p>
+            <ul class="notice-list">
+                <li>🎉 <strong>Signup Bonus:</strong> +৳50 immediately on account creation</li>
+                <li>📦 <strong>First Plan Bonus:</strong> +৳100 once only when buying your first plan</li>
+                <li>💸 <strong>Minimum Withdraw:</strong> ৳150 (Nagad & bKash available • 10% tax)</li>
+                <li>⏱️ <strong>Deposit Auto-Credit:</strong> Automatic credit in 7 minutes unless rejected by Admin</li>
+                <li>⚡ <strong>Plan Duration:</strong> 25 Days • Claim once every 24 hours</li>
+                <li>👥 <strong>Instant Referral Commission:</strong> Level 1: 16% | Level 2: 1% | Level 3: 1% on plan buy</li>
+                <li>💳 <strong>Minimum Deposit:</strong> ৳300 (Nagad Personal Active: 01754069665)</li>
+            </ul>
+            <a href="https://t.me/HersheysSupport" target="_blank" rel="noopener noreferrer" onclick="closeNotice(); showToast('Opening @HersheysSupport...');" class="btn-telegram">
+                Join Official Telegram (@HersheysSupport) <i class="fab fa-telegram-plane"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ================= PLAN CONFIRMATION MODAL ================= -->
+<div class="modal-overlay" id="confirmPlanModal">
+    <div class="confirm-modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11.5px; color:#f59e0b; font-weight:700; letter-spacing:0.6px;">PLAN CONFIRMATION</span>
+            <button onclick="closeConfirmModal()" style="background:none; border:none; color:#d6d3d1; font-size:18px; cursor:pointer;">✕</button>
+        </div>
+        <h3 id="confirmModalTitle" style="font-size:18px; color:#ffffff; margin-top:4px;">Plan 01</h3>
+        <p id="confirmModalDesc" style="font-size:12.5px; color:#d6d3d1; margin-top:3px;">Confirming this plan deducts the investment amount.</p>
+
+        <div class="confirm-summary-box">
+            <div class="metric-row" style="margin-bottom:7px;">
+                <span class="metric-label">Investment</span>
+                <span class="metric-val" id="confirmPriceText">৳400</span>
+            </div>
+            <div class="metric-row" style="margin-bottom:7px;">
+                <span class="metric-label">First-Time Plan Bonus</span>
+                <span class="metric-val emerald" id="confirmBonusText">+৳100</span>
+            </div>
+            <div class="metric-row" style="margin-bottom:7px;">
+                <span class="metric-label">Daily Claim (Every 24h)</span>
+                <span class="metric-val emerald" id="confirmDailyText">+৳35</span>
+            </div>
+            <div class="metric-row" style="margin-bottom:7px;">
+                <span class="metric-label">Duration</span>
+                <span class="metric-val">25 Days</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Total Return</span>
+                <span class="metric-val amber" id="confirmTotalText">৳875</span>
+            </div>
+        </div>
+
+        <div class="confirm-btns">
+            <button class="btn-cancel-modal" onclick="closeConfirmModal()">Cancel</button>
+            <button class="btn-confirm-plan" id="confirmModalBtn" style="margin:0;">
+                <i class="fas fa-check-circle"></i> Confirm Plan
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MAIN APP CONTAINER ================= -->
+<div class="app-container" id="mainApp" style="display: none;">
+
+    <!-- PAGE 1: HOME -->
+    <div class="page active" id="page-home">
+        <div class="top-header-dark">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 11.5px; color: #f59e0b; font-weight: 700; letter-spacing: 0.7px;">HERSHEY'S MILK CHOCOLATE</span>
+                    <h3 id="homeUserPhone" style="font-size: 17px; letter-spacing: 0.5px;">01700000000</h3>
+                </div>
+                <button onclick="openNotice()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(245,158,11,0.35); color: #fde047; padding: 8px 12px; border-radius: 10px; font-size: 12px; cursor: pointer;">
+                    <i class="fas fa-bell"></i> Notice
+                </button>
+            </div>
+
+            <div class="live-status-bar">
+                <div class="live-dot-wrap">
+                    <span class="live-dot"></span>
+                    <span>24/7 Live Chocolate Store</span>
+                </div>
+                <div style="color: #fffbeb; font-weight: 600;">
+                    Reset: <span id="liveCountdown" style="color: #fde047;">23:59:59</span>
+                </div>
+            </div>
+
+            <div class="wallet-card">
+                <div class="wallet-label">Main Wallet Balance</div>
+                <div class="wallet-amount">৳<span id="homeBalance">0.00</span></div>
+                <div class="action-grid">
+                    <button class="btn-action btn-gold" onclick="navigateTo('deposit')">
+                        <i class="fas fa-plus-circle"></i> Deposit
+                    </button>
+                    <button class="btn-action btn-cream" onclick="navigateTo('withdraw')">
+                        <i class="fas fa-wallet"></i> Withdraw
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-padding">
+            <div class="section-title">
+                <span>Chocolate Plans (25 Days)</span>
+                <span style="font-size: 11px; color: #92400e; font-weight: 700;">🍫 1x ৳100 Bonus • 24h Claim</span>
+            </div>
+            <div id="planListContainer"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ORDERS & SEPARATE HISTORIES -->
+    <div class="page" id="page-orders">
+        <div class="top-bar">
+            <span style="font-weight: 700; font-size: 17px;">History & Payment Status</span>
+            <span style="font-size: 11.5px; color: #f59e0b;">Hershey's</span>
+        </div>
+        <div class="section-padding">
+            <div class="history-tabs">
+                <button class="hist-tab-btn active" id="tab-all" onclick="setHistoryFilter('all')">All</button>
+                <button class="hist-tab-btn" id="tab-deposit" onclick="setHistoryFilter('deposit')">Deposit</button>
+                <button class="hist-tab-btn" id="tab-withdraw" onclick="setHistoryFilter('withdraw')">Withdraw</button>
+                <button class="hist-tab-btn" id="tab-claim" onclick="setHistoryFilter('claim')">Claims</button>
+            </div>
+            <div id="ordersContainer"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: TEAM -->
+    <div class="page" id="page-team">
+        <div class="top-bar">
+            <button class="back-btn" onclick="switchTab('home')"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight: 700; font-size: 17px;">Team</span>
+            <div style="width: 34px;"></div>
+        </div>
+        <div class="team-page-bg">
+            <div class="dark-box">
+                <h4 style="color: #f59e0b; font-size: 15px; margin-bottom: 4px;">Instant Plan Referral Commission</h4>
+                <p style="font-size: 11.5px; color: #d6d3d1;">Commission credits immediately when a referred member buys any plan</p>
+            </div>
+
+            <div class="dark-box">
+                <div class="commission-grid">
+                    <div>
+                        <div class="comm-val" style="color: #f59e0b;">16%</div>
+                        <div style="font-size: 11.5px; color: #e7e5e4;">Level 1 (Instant)</div>
+                    </div>
+                    <div>
+                        <div class="comm-val" style="color: #34d399;">1%</div>
+                        <div style="font-size: 11.5px; color: #e7e5e4;">Level 2 (Instant)</div>
+                    </div>
+                    <div>
+                        <div class="comm-val" style="color: #f97316;">1%</div>
+                        <div style="font-size: 11.5px; color: #e7e5e4;">Level 3 (Instant)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark-box">
+                <div class="team-stats-grid">
+                    <div>
+                        <div style="font-size: 11.5px; color: #d6d3d1;">Total Referrals</div>
+                        <div id="teamCountVal" style="font-size: 24px; font-weight: 700; margin-top: 4px;">0</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 11.5px; color: #d6d3d1;">Referral Earnings</div>
+                        <div id="teamEarnVal" style="font-size: 24px; font-weight: 700; color: #f59e0b; margin-top: 4px;">৳0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="color: #f59e0b; font-size: 14.5px; margin: 18px 0 14px 0;">Your Referred Members</h4>
+            <div id="referralMembersList" style="text-align: center; color: #a8a29e; font-size: 14px;">No referral members yet</div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: MY ACCOUNT -->
+    <div class="page" id="page-account">
+        <div class="top-header-dark">
+            <div style="font-size: 12.5px; color: #fde68a;">My Account (Hershey's Milk Chocolate)</div>
+            <h2 id="accUserPhone" style="font-size: 21px; margin-top: 2px;">01700000000</h2>
+
+            <div class="wallet-card">
+                <div class="wallet-label">Main Wallet Balance</div>
+                <div class="wallet-amount">৳<span id="accBalance">0.00</span></div>
+                <button class="btn-primary" style="margin-top: 0; background: var(--gold-gradient); color: #1b0b07;" onclick="navigateTo('withdraw')">Withdraw Funds</button>
+            </div>
+        </div>
+
+        <div class="section-padding">
+            <div class="menu-item" onclick="navigateTo('bank')">
+                <span class="menu-item-title">Bank Details</span>
+                <i class="fas fa-arrow-right" style="color: #a8a29e;"></i>
+            </div>
+
+            <div class="ref-link-box" onclick="copyRefLink()">
+                <div>
+                    <div class="menu-item-title">Referral Link & Code (<span id="currentRefCodeBadge" style="color:#b45309;"></span>)</div>
+                    <div class="ref-url" id="userRefLink"></div>
+                </div>
+                <i class="far fa-copy" style="color: #b45309; font-size: 20px; margin-left: 10px;"></i>
+            </div>
+
+            <div class="menu-item" onclick="switchTab('team')">
+                <span class="menu-item-title">Referral Team & Code</span>
+                <i class="fas fa-arrow-right" style="color: #a8a29e;"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Hershey\'s Milk Chocolate is a 24/7 live global chocolate portal.')">
+                <span class="menu-item-title">About Us</span>
+                <i class="fas fa-arrow-right" style="color: #a8a29e;"></i>
+            </div>
+            <a href="https://t.me/HersheysSupport" target="_blank" rel="noopener noreferrer" class="menu-item" onclick="showToast('Connecting to Customer Care @HersheysSupport...')">
+                <span class="menu-item-title">Customer Care (@HersheysSupport)</span>
+                <i class="fab fa-telegram-plane" style="color: #24a1de; font-size: 18px;"></i>
+            </a>
+            <div class="menu-item" onclick="handleLogout()">
+                <span class="menu-item-title" style="color: #dc2626;">Log Out</span>
+                <i class="fas fa-arrow-right" style="color: #dc2626;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBPAGE: DEPOSIT BALANCE (NAGAD ONLY) -->
+    <div class="page" id="page-deposit">
+        <div class="top-bar choco">
+            <button class="back-btn" onclick="switchTab('home')"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight: 700; font-size: 17px;">Deposit Balance</span>
+            <button class="back-btn" onclick="setHistoryFilterAndOpen('deposit')"><i class="fas fa-history"></i></button>
+        </div>
+        <div class="section-padding">
+            <div class="white-card">
+                <span style="background: #fffbeb; color: #92400e; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;">Wallet Balance</span>
+                <div style="font-size: 28px; font-weight: 700; margin-top: 8px;">৳ <span id="depBalance">0.00</span></div>
+            </div>
+
+            <div class="white-card">
+                <span style="background: #fffbeb; color: #92400e; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;">Deposit Amount</span>
+                <input type="number" id="depositAmountInput" class="form-input" value="400" style="margin-top: 12px; font-size: 20px; font-weight: 700;">
+
+                <div class="amount-presets">
+                    <button class="preset-btn active" onclick="setDepositAmount(400, this)">৳400</button>
+                    <button class="preset-btn" onclick="setDepositAmount(700, this)">৳700</button>
+                    <button class="preset-btn" onclick="setDepositAmount(1300, this)">৳1300</button>
+                    <button class="preset-btn" onclick="setDepositAmount(2000, this)">৳2000</button>
+                    <button class="preset-btn" onclick="setDepositAmount(5000, this)">৳5000</button>
+                </div>
+
+                <div class="warning-box">⚠️ Minimum Recharge: ৳300 • Nagad Personal Only • Auto-credits in 7 mins</div>
+            </div>
+
+            <button class="btn-orange" onclick="proceedToPaymentMethod()">Continue to Nagad</button>
+        </div>
+    </div>
+
+    <!-- SUBPAGE: PAYMENT METHOD SELECT (NAGAD ONLY) -->
+    <div class="page" id="page-payment-method">
+        <div class="top-bar choco">
+            <button class="back-btn" onclick="navigateTo('deposit')"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight: 700; font-size: 17px;">Deposit Method</span>
+            <div style="width: 34px;"></div>
+        </div>
+        <div class="section-padding">
+            <div class="white-card">
+                <label class="form-label">Active Deposit Channel (Nagad Only)</label>
+                <div class="method-option active-method" onclick="openGateway('Nagad Personal', '*167#', '01754069665')">
+                    <span style="font-size: 20px;">🟠</span>
+                    <span>Nagad Personal</span>
+                    <span style="margin-left:auto; font-size:11.5px; color:#b45309; font-weight:700;">Select <i class="fas fa-chevron-right"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBPAGE: PAYMENT GATEWAY -->
+    <div class="page" id="page-gateway">
+        <div class="top-bar choco">
+            <button class="back-btn" onclick="navigateTo('payment-method')"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight: 700; font-size: 17px;" id="gatewayTitle">Nagad Personal</span>
+            <span style="font-size: 18px;">🔒</span>
+        </div>
+        <div class="section-padding">
+            <div class="form-group">
+                <label class="form-label">Transaction ID</label>
+                <input type="text" id="trxIdInput" class="form-input" placeholder="Enter transaction ID" style="background: white;">
+            </div>
+
+            <div class="white-card">
+                <h4 style="margin-bottom: 14px; font-size: 16px;">Payment Instructions</h4>
+                <div class="instruction-step">
+                    <div class="step-num">1</div>
+                    <div>Dial <strong id="gatewayDial">*167#</strong> on your phone.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-num">2</div>
+                    <div>Select <strong>Send Money</strong>.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-num">3</div>
+                    <div>
+                        Enter Number<br>
+                        <div class="copy-number-box" onclick="copyMerchantNumber()">
+                            <span id="gatewayNumber">01754069665</span>
+                            <i class="far fa-copy"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-num">4</div>
+                    <div>Enter Amount <strong id="gatewayAmount">400.00 BDT</strong>.</div>
+                </div>
+                <div class="instruction-step" style="margin-bottom: 0;">
+                    <div class="step-num">5</div>
+                    <div>Enter your PIN.</div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="submitDeposit()">Submit (Auto-Credits in 7 Mins)</button>
+        </div>
+    </div>
+
+    <!-- SUBPAGE: WITHDRAW (NAGAD & BKASH BOTH AVAILABLE) -->
+    <div class="page" id="page-withdraw">
+        <div class="top-bar choco">
+            <button class="back-btn" onclick="switchTab('account')"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight: 700; font-size: 17px;">Withdraw Funds</span>
+            <button class="back-btn" onclick="setHistoryFilterAndOpen('withdraw')"><i class="fas fa-history"></i></button>
+        </div>
+        <div class="section-padding">
+            <div class="white-card">
+                <div class="form-group">
+                    <label class="form-label">Withdrawal Method (Nagad & bKash)</label>
+                    <select id="withdrawMethod" class="form-input">
+                        <option value="Nagad">Nagad Personal</option>
+                        <option value="bKash">bKash Personal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Account Number</label>
+                    <input type="tel" id="withdrawNumber" class="form-input" placeholder="01XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount (Minimum ৳150 • 10% Govt Tax)</label>
+                    <div class="amount-input-wrap">
+                        <input type="number" id="withdrawAmount" class="form-input" placeholder="150" oninput="updateWithdrawTaxPreview()">
+                        <button type="button" class="btn-all-amount" onclick="setAllWithdrawAmount()">All</button>
+                    </div>
+                </div>
+
+                <div class="tax-summary-box">
+                    <div class="tax-line">
+                        <span>Requested Amount:</span>
+                        <span id="wdReqPreview">৳0.00</span>
+                    </div>
+                    <div class="tax-line">
+                        <span>Govt. Tax (10%):</span>
+                        <span id="wdTaxPreview" style="color:#dc2626;">-৳0.00</span>
+                    </div>
+                    <div class="tax-line">
+                        <span>You Will Receive:</span>
+                        <span id="wdNetPreview" style="color:#059669;">৳0.00</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="submitWithdraw()">Confirm Withdrawal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBPAGE: BANK INFO -->
+    <div class="page" id="page-bank">
+        <div class="top-bar choco">
+            <button class="back-btn" onclick="switchTab('account')"><i class="fas fa-chevron-left"></i></button>
+            <span style="font-weight: 700; font-size: 17px;">Bank Details</span>
+            <div style="width: 34px;"></div>
+        </div>
+        <div class="section-padding">
+            <div class="white-card">
+                <div class="form-group">
+                    <label class="form-label">Wallet Type</label>
+                    <select id="savedWalletType" class="form-input">
+                        <option value="Nagad">Nagad</option>
+                        <option value="bKash">bKash</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="savedWalletName" class="form-input" placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Wallet Number</label>
+                    <input type="tel" id="savedWalletNum" class="form-input" placeholder="01XXXXXXXXX">
+                </div>
+                <button class="btn-primary" onclick="saveBankInfo()">Save Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" id="nav-orders" onclick="switchTab('orders')">
+            <i class="fas fa-receipt"></i>
+            <span>History</span>
+        </div>
+        <div class="nav-item" id="nav-team" onclick="switchTab('team')">
+            <i class="fas fa-users"></i>
+            <span>Team</span>
+        </div>
+        <div class="nav-item" id="nav-account" onclick="switchTab('account')">
+            <i class="fas fa-user"></i>
+            <span>Account</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const DB_KEY = 'hersheys_milk_chocolate_db_v5';
+    const SESSION_KEY = 'hersheys_milk_chocolate_session_v5';
+    const PORTAL_BASE_URL = 'https://millchocolatecom.vercel.app';
+    const SIGNUP_BONUS_BDT = 50;                 // Instant +৳50 on account creation
+    const FIRST_PLAN_BONUS_BDT = 100;            // One-time +৳100 bonus on first plan only
+    const WITHDRAW_TAX_RATE = 0.10;              // 10% government tax on withdrawal
+    const CLAIM_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 Hours
+    const DEPOSIT_AUTO_MS = 7 * 60 * 1000;       // 7 Minutes auto-credit unless rejected by admin
+    const WITHDRAW_AUTO_MS = 3 * 60 * 60 * 1000;   // 3 Hours
+    const CAPTCHA_AUTO_INTERVAL_MS = 15000;      // Captcha auto-changes every 15 seconds
+    const NAGAD_DEPOSIT_NUMBER = '01754069665';
+
+    const CHOCO_IMAGES = {
+        plan1:  'https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT6C_XMpPT3M1sWqDRT-zT_L0FUjBiiS1c2YzmBQHJEcHpMxqwkmh8h01QkegrB_cUEiCqHN2eUeBXS3qI',
+        plan2:  'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQVvxgnZ5JSvdimY6TAxjsKVPEVZmX9h3HujLZpDRVkK1wRWZFmfveN9kWhnnujOk6QbWgiTe17CIi5yWE',
+        plan3:  'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcS6mq1sZQzwj9Xou_7HEQtzb1sD6-m8jYTuLpw3xIq4nKufyGAJL_EIS0QR7C4zK0fZB1vc1yOhsBNBAgo',
+        plan4:  'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSE2vN1_69l8QZmvvyC6sS9qU1VdcPwvLQru2YPtfbLnFoOax1hORk1_M4mWg8Hg4MSXDtjNVxg9BYMb_c',
+        plan5:  'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQVcHjzXAgY8EcB2qAbOmQv5w1qieJQFJS0XThTSXuEMr8IdKObx_oDoi4sPXF-3CMNqijh8gjAdLf0zZ4',
+        plan6:  'https://www.fabulousflowers.co.za/cdn/shop/files/LindtVsFerrero-FabulousFlowersandGifts2.webp?v=1779283367&width=800',
+        plan7:  'https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSyLt8vrrUbgoHJQ7EWmEmMr1FrNmbU-X18WcFtpS1M3mgcgjnFSL3ZIpt5Z2_5xWrjBujMA7Cbfw5wh8M',
+        plan8:  'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=80',
+        plan9:  'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=900&q=80',
+        plan10: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=900&q=80'
+    };
+
+    const productPlans = [
+        { id: 1,  code: 'Plan 01', tagChoco: "Hershey's Classic",    modelName: "Hershey's Milk Bar",        img: CHOCO_IMAGES.plan1,  price: 400,   daily: 35,   days: 25, total: 875 },
+        { id: 2,  code: 'Plan 02', tagChoco: 'Assorted Truffles',    modelName: 'Royal Praline Box',         img: CHOCO_IMAGES.plan2,  price: 700,   daily: 50,   days: 25, total: 1250 },
+        { id: 3,  code: 'Plan 03', tagChoco: 'Golden Caramel',       modelName: 'Caramel Melt Bar',          img: CHOCO_IMAGES.plan3,  price: 1300,  daily: 85,   days: 25, total: 2125 },
+        { id: 4,  code: 'Plan 04', tagChoco: 'Cocoa Reserve',        modelName: 'Dark & Milk Chunks',        img: CHOCO_IMAGES.plan4,  price: 1600,  daily: 100,  days: 25, total: 2500 },
+        { id: 5,  code: 'Plan 05', tagChoco: 'World Candy Mix',      modelName: 'International Bar Trio',    img: CHOCO_IMAGES.plan5,  price: 2000,  daily: 125,  days: 25, total: 3125 },
+        { id: 6,  code: 'Plan 06', tagChoco: 'European Selection',   modelName: 'Velvet Truffle Edition',    img: CHOCO_IMAGES.plan6,  price: 3500,  daily: 185,  days: 25, total: 4625 },
+        { id: 7,  code: 'Plan 07', tagChoco: 'Roasted Nut Blend',    modelName: 'Almond Crunch Reserve',     img: CHOCO_IMAGES.plan7,  price: 5000,  daily: 300,  days: 25, total: 7500 },
+        { id: 8,  code: 'Plan 08', tagChoco: 'Artisan Cocoa',        modelName: 'Single Origin Dark Slab',   img: CHOCO_IMAGES.plan8,  price: 10000, daily: 600,  days: 25, total: 15000 },
+        { id: 9,  code: 'Plan 09', tagChoco: 'Master Chocolatier',   modelName: 'Gourmet Bonbon Set',        img: CHOCO_IMAGES.plan9,  price: 15000, daily: 900,  days: 25, total: 22500 },
+        { id: 10, code: 'Plan 10', tagChoco: 'Grand VIP Hamper',     modelName: "Hershey's Grand Chest",     img: CHOCO_IMAGES.plan10, price: 21000, daily: 1800, days: 25, total: 45000 }
+    ];
+
+    let currentCaptcha = 'HC84';
+    let selectedDepositAmount = 400;
+    let currentHistoryFilter = 'all';
+
+    function formatBDT(num) {
+        return Number(num).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function formatDuration(ms) {
+        if (ms <= 0) return '00:00:00';
+        const totalSec = Math.floor(ms / 1000);
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        return `${hrs}:${mins}:${secs}`;
+    }
+
+    function generateOrderId() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let id = 'TPG';
+        for (let i = 0; i < 11; i++) {
+            id += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return id;
+    }
+
+    function generateNewRefCode() {
+        return 'HM' + Math.floor(100000 + Math.random() * 900000);
+    }
+
+    function buildReferralUrl(refCode) {
+        const cleanCode = encodeURIComponent(String(refCode || '').trim().toUpperCase());
+        return `${PORTAL_BASE_URL}/?ref=${cleanCode}`;
+    }
+
+    function applyRefFromUrl() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const refParam = (params.get('ref') || '').trim().toUpperCase();
+            if (refParam) {
+                const regRefInput = document.getElementById('regRef');
+                if (regRefInput && !regRefInput.value) {
+                    regRefInput.value = refParam;
+                }
+            }
+        } catch (e) {}
+    }
+
+    function getUsersDB() {
+        try {
+            return JSON.parse(localStorage.getItem(DB_KEY)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveUsersDB(db) {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function getCurrentUser() {
+        const phone = localStorage.getItem(SESSION_KEY);
+        if (!phone) return null;
+        const db = getUsersDB();
+        const user = db[phone] || null;
+        if (user) {
+            if (!user.activePlans) user.activePlans = {};
+            if (!user.deposits) user.deposits = [];
+            if (!user.withdraws) user.withdraws = [];
+            if (!user.claims) user.claims = [];
+            if (!user.orders) user.orders = [];
+            if (!user.referrals) user.referrals = [];
+            if (!user.refCode) user.refCode = generateNewRefCode();
+            if (typeof user.firstPlanBonusClaimed !== 'boolean') {
+                user.firstPlanBonusClaimed = Object.keys(user.activePlans).length > 0;
+            }
+            if (typeof user.balance !== 'number' || isNaN(user.balance)) user.balance = 0;
+        }
+        return user;
+    }
+
+    function updateCurrentUser(userData) {
+        const db = getUsersDB();
+        db[userData.phone] = userData;
+        saveUsersDB(db);
+        refreshUI();
+    }
+
+    function completeAutoDeposit(user, dep) {
+        if (!dep || dep.status !== 'pending') return false;
+        dep.status = 'completed';
+        dep.completedAt = dep.creditAt || Date.now();
+        user.balance = Number((user.balance + dep.amount).toFixed(2));
+        user.orders.unshift({
+            type: 'deposit',
+            title: `Nagad Deposit Auto-Credited • Order ${dep.orderId} (TrxID: ${dep.trxId})`,
+            amount: `+৳${formatBDT(dep.amount)}`,
+            status: 'অ্যাকাউন্টিং নিশ্চিত করা হয়েছে (7m Auto)',
+            date: new Date(dep.completedAt).toLocaleDateString('en-US')
+        });
+        return true;
+    }
+
+    function adminRejectDepositForUser(targetPhone, orderId, reason = 'প্রতারণার সন্দেহে অ্যাডমিন রিকোয়েস্ট বাতিল করেছেন') {
+        const normalized = normalizePhone(targetPhone);
+        const db = getUsersDB();
+        const targetUser = db[normalized];
+        if (!targetUser || !Array.isArray(targetUser.deposits)) return false;
+
+        const dep = targetUser.deposits.find(d => d.orderId === orderId);
+        if (!dep || dep.status !== 'pending') return false;
+
+        dep.status = 'rejected';
+        dep.rejectedByAdmin = true;
+        dep.rejectReason = reason;
+        dep.rejectedAt = Date.now();
+
+        if (!Array.isArray(targetUser.orders)) targetUser.orders = [];
+        targetUser.orders.unshift({
+            type: 'deposit',
+            title: `Deposit Failed (Admin Rejected) • Order ${dep.orderId} (TrxID: ${dep.trxId})`,
+            amount: `৳0.00`,
+            status: `রিজেক্ট করা হয়েছে (${reason})`,
+            date: new Date(dep.rejectedAt).toLocaleDateString('en-US')
+        });
+
+        saveUsersDB(db);
+        if (localStorage.getItem(SESSION_KEY) === normalized) {
+            refreshUI();
+        }
+        return true;
+    }
+
+    function processBackgroundTimers(user) {
+        if (!user) return false;
+        let changed = false;
+        const now = Date.now();
+
+        user.deposits.forEach(dep => {
+            if (dep.status === 'pending' && now >= dep.creditAt) {
+                if (completeAutoDeposit(user, dep)) changed = true;
+            }
+        });
+
+        user.withdraws.forEach(wd => {
+            if (wd.status === 'pending' && now >= wd.completeAt) {
+                wd.status = 'completed';
+                user.orders.unshift({
+                    type: 'withdraw',
+                    title: `Withdrawal Completed (${wd.method} • ${wd.number})`,
+                    amount: `-৳${formatBDT(wd.amount)}`,
+                    status: `Completed (Net ৳${formatBDT(wd.netAmount)})`,
+                    date: new Date(wd.completeAt).toLocaleDateString('en-US')
+                });
+                changed = true;
+            }
+        });
+
+        if (changed) {
+            const db = getUsersDB();
+            db[user.phone] = user;
+            saveUsersDB(db);
+        }
+        return changed;
+    }
+
+    function startLiveLoops() {
+        setInterval(() => {
+            const authVisible = document.getElementById('authScreen').style.display !== 'none';
+            const regVisible = document.getElementById('registerBox').style.display !== 'none';
+            if (authVisible && regVisible) {
+                generateCaptcha();
+            }
+        }, CAPTCHA_AUTO_INTERVAL_MS);
+
+        setInterval(() => {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            const diff = endOfDay - now;
+
+            const timerEl = document.getElementById('liveCountdown');
+            if (timerEl) timerEl.innerText = formatDuration(diff);
+
+            const user = getCurrentUser();
+            if (user) {
+                const updated = processBackgroundTimers(user);
+                if (updated) {
+                    refreshUI();
+                }
+
+                if (document.getElementById('page-orders').classList.contains('active') &&
+                    (currentHistoryFilter === 'deposit' || currentHistoryFilter === 'all')) {
+                    renderHistory(user);
+                }
+
+                if (user.activePlans) {
+                    Object.keys(user.activePlans).forEach(planId => {
+                        const ap = user.activePlans[planId];
+                        const btnEl = document.getElementById(`claim-btn-${planId}`);
+                        if (!btnEl || ap.claimedDays >= ap.days) return;
+
+                        const remaining = (ap.lastClaimAt + CLAIM_COOLDOWN_MS) - Date.now();
+                        if (remaining <= 0) {
+                            if (btnEl.classList.contains('btn-claim-wait')) {
+                                renderPlans();
+                            }
+                        } else {
+                            const spanEl = document.getElementById(`cooldown-text-${planId}`);
+                            if (spanEl) spanEl.innerText = formatDuration(remaining);
+                        }
+                    });
+                }
+            }
+        }, 1000);
+    }
+
+    function normalizePhone(raw) {
+        let cleaned = String(raw || '').trim().replace(/\D/g, '');
+        if (cleaned.startsWith('880')) cleaned = '0' + cleaned.slice(3);
+        if (cleaned.length === 10 && !cleaned.startsWith('0')) cleaned = '0' + cleaned;
+        return cleaned;
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.style.display = 'block';
+        clearTimeout(window._toastTimeout);
+        window._toastTimeout = setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    // ================= AUTH & AUTO CAPTCHA LOGIC =================
+    function generateCaptcha() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 4; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        currentCaptcha = code;
+        const el = document.getElementById('captchaCodeText');
+        if (el) el.innerText = code;
+    }
+
+    function toggleAuth(mode) {
+        if (mode === 'register') {
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('registerBox').style.display = 'block';
+            document.getElementById('regCaptchaInput').value = '';
+            applyRefFromUrl();
+            generateCaptcha();
+        } else {
+            document.getElementById('registerBox').style.display = 'none';
+            document.getElementById('loginBox').style.display = 'block';
+        }
+    }
+
+    function handleRegister() {
+        const phone = normalizePhone(document.getElementById('regPhone').value);
+        const captchaInput = document.getElementById('regCaptchaInput').value.trim().toUpperCase();
+        const password = document.getElementById('regPass').value;
+        const refInput = document.getElementById('regRef').value.trim().toUpperCase();
+
+        if (phone.length !== 11 || !phone.startsWith('01')) {
+            showToast('Please enter a valid 11-digit phone number (01XXXXXXXXX).');
+            return;
+        }
+        if (captchaInput !== currentCaptcha) {
+            showToast('Incorrect captcha! Auto-refreshed new code.');
+            document.getElementById('regCaptchaInput').value = '';
+            generateCaptcha();
+            return;
+        }
+        if (!password || password.length < 4) {
+            showToast('Password must be at least 4 characters.');
+            return;
+        }
+
+        const db = getUsersDB();
+        if (db[phone]) {
+            showToast('Number already registered! Sign in with your password.');
+            toggleAuth('login');
+            document.getElementById('loginPhone').value = phone;
+            document.getElementById('loginPass').value = '';
+            document.getElementById('loginPass').focus();
+            return;
+        }
+
+        const initialRefCode = generateNewRefCode();
+        const nowDate = new Date().toLocaleDateString('en-US');
+
+        let upline1 = null;
+        if (refInput) {
+            upline1 = Object.keys(db).find(uPhone => uPhone !== phone && String(db[uPhone].refCode || '').toUpperCase() === refInput) || null;
+        }
+
+        db[phone] = {
+            phone: phone,
+            password: password,
+            balance: SIGNUP_BONUS_BDT,
+            firstPlanBonusClaimed: false,
+            refCode: initialRefCode,
+            referredBy: upline1,
+            referrals: [],
+            refEarnings: 0,
+            orders: [
+                {
+                    type: 'claim',
+                    title: 'Welcome Signup Bonus',
+                    amount: `+৳${SIGNUP_BONUS_BDT}`,
+                    status: 'Credited on Registration',
+                    date: nowDate
+                }
+            ],
+            deposits: [],
+            withdraws: [],
+            claims: [
+                {
+                    title: 'Welcome Signup Bonus',
+                    amount: `+৳${SIGNUP_BONUS_BDT}`,
+                    status: 'Credited on Registration',
+                    date: nowDate
+                }
+            ],
+            activePlans: {},
+            bankInfo: null
+        };
+
+        // রেফার চেইন আপডেট: নতুন রেফার হলে চেইন অনুযায়ী কোড আপডেট হয়, কিন্তু সরাসরি রেফারারের নিজের স্থায়ী কোড অপরিবর্তিত থাকে
+        if (upline1 && db[upline1]) {
+            if (!db[upline1].referrals) db[upline1].referrals = [];
+            db[upline1].referrals.push({
+                phone: phone,
+                date: nowDate
+            });
+
+            let chainCursor = upline1;
+            const visited = new Set();
+            while (chainCursor && db[chainCursor] && !visited.has(chainCursor)) {
+                visited.add(chainCursor);
+                if (chainCursor !== upline1) {
+                    db[chainCursor].refCode = generateNewRefCode();
+                }
+                chainCursor = db[chainCursor].referredBy || null;
+            }
+        }
+
+        saveUsersDB(db);
+        localStorage.setItem(SESSION_KEY, phone);
+        showToast(`Account created! +৳${SIGNUP_BONUS_BDT} signup bonus added!`);
+        enterApp(true);
+    }
+
+    function handleLogin() {
+        const phone = normalizePhone(document.getElementById('loginPhone').value);
+        const password = document.getElementById('loginPass').value;
+
+        if (!phone) {
+            showToast('Enter your registered phone number.');
+            return;
+        }
+        if (!password) {
+            showToast('Enter your password.');
+            return;
+        }
+
+        const db = getUsersDB();
+        const user = db[phone];
+
+        if (!user) {
+            showToast('No account found with this number. Please sign up first.');
+            return;
+        }
+        if (user.password !== password) {
+            showToast('Incorrect password! Please try again.');
+            return;
+        }
+
+        localStorage.setItem(SESSION_KEY, phone);
+        showToast('Signed in successfully!');
+        enterApp(true);
+    }
+
+    function handleLogout() {
+        localStorage.removeItem(SESSION_KEY);
+        document.getElementById('mainApp').style.display = 'none';
+        document.getElementById('authScreen').style.display = 'flex';
+        document.getElementById('loginPass').value = '';
+        toggleAuth('login');
+        showToast('Logged out successfully');
+    }
+
+    function enterApp(showNoticePopup = false) {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        processBackgroundTimers(user);
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        refreshUI();
+        renderPlans();
+        switchTab('home');
+
+        if (showNoticePopup) {
+            openNotice();
+        }
+    }
+
+    // ================= UI & NAVIGATION =================
+    function refreshUI() {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        const formattedBal = Number(user.balance || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('homeUserPhone').innerText = user.phone;
+        document.getElementById('accUserPhone').innerText = user.phone;
+        document.getElementById('homeBalance').innerText = formattedBal;
+        document.getElementById('accBalance').innerText = formattedBal;
+        document.getElementById('depBalance').innerText = formattedBal;
+        document.getElementById('currentRefCodeBadge').innerText = user.refCode;
+        document.getElementById('userRefLink').innerText = buildReferralUrl(user.refCode);
+
+        document.getElementById('teamCountVal').innerText = (user.referrals || []).length;
+        document.getElementById('teamEarnVal').innerText = `৳${(user.refEarnings || 0).toFixed(2)}`;
+
+        const refListEl = document.getElementById('referralMembersList');
+        if (user.referrals && user.referrals.length > 0) {
+            refListEl.innerHTML = user.referrals.map(r => `
+                <div class="dark-box" style="padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:700; color:#fde68a;">${r.phone}</span>
+                    <span style="font-size:12px; color:#d6d3d1;">${r.date}</span>
+                </div>
+            `).join('');
+        } else {
+            refListEl.innerHTML = 'No referral members yet';
+        }
+
+        if (user.bankInfo) {
+            document.getElementById('savedWalletType').value = user.bankInfo.type || 'Nagad';
+            document.getElementById('savedWalletName').value = user.bankInfo.name;
+            document.getElementById('savedWalletNum').value = user.bankInfo.number;
+            if (!document.getElementById('withdrawNumber').value) {
+                document.getElementById('withdrawNumber').value = user.bankInfo.number;
+            }
+        }
+
+        renderHistory(user);
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+        document.getElementById('page-' + tabName).classList.add('active');
+        const navEl = document.getElementById('nav-' + tabName);
+        if (navEl) navEl.classList.add('active');
+        window.scrollTo(0, 0);
+        if (tabName === 'home') renderPlans();
+        if (tabName === 'orders') {
+            const user = getCurrentUser();
+            if (user) {
+                processBackgroundTimers(user);
+                renderHistory(user);
+            }
+        }
+    }
+
+    function navigateTo(subPage) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + subPage).classList.add('active');
+        window.scrollTo(0, 0);
+        if (subPage === 'withdraw') {
+            updateWithdrawTaxPreview();
+        }
+    }
+
+    function openNotice() { document.getElementById('noticeModal').style.display = 'flex'; }
+    function closeNotice() { document.getElementById('noticeModal').style.display = 'none'; }
+
+    // ================= INSTANT REFERRAL COMMISSION ON PLAN BUY =================
+    function distributeInstantReferralCommission(db, buyerUser, planPrice, nowDate) {
+        const rates = [0.16, 0.01, 0.01];
+        let currentRefPhone = buyerUser.referredBy;
+
+        for (let level = 0; level < rates.length; level++) {
+            if (!currentRefPhone || !db[currentRefPhone]) break;
+            const upline = db[currentRefPhone];
+            const commAmount = Number((planPrice * rates[level]).toFixed(2));
+
+            if (commAmount > 0) {
+                if (typeof upline.balance !== 'number' || isNaN(upline.balance)) upline.balance = 0;
+                if (typeof upline.refEarnings !== 'number' || isNaN(upline.refEarnings)) upline.refEarnings = 0;
+                if (!upline.orders) upline.orders = [];
+                if (!upline.claims) upline.claims = [];
+
+                upline.balance = Number((upline.balance + commAmount).toFixed(2));
+                upline.refEarnings = Number((upline.refEarnings + commAmount).toFixed(2));
+
+                const commEntry = {
+                    title: `Level ${level + 1} Referral Commission • From ${buyerUser.phone} (৳${formatBDT(planPrice)} Plan)`,
+                    amount: `+৳${formatBDT(commAmount)}`,
+                    status: 'Credited Immediately',
+                    date: nowDate
+                };
+                upline.claims.unshift(commEntry);
+                upline.orders.unshift({
+                    type: 'claim',
+                    ...commEntry
+                });
+            }
+
+            currentRefPhone = upline.referredBy || null;
+        }
+    }
+
+    // ================= PLAN CONFIRMATION (ONE-TIME ৳100 BONUS) & 24H CLAIM =================
+    function openConfirmPlanModal(id) {
+        const plan = productPlans.find(p => p.id === id);
+        if (!plan) return;
+        const user = getCurrentUser();
+        const eligibleForFirstBonus = user && !user.firstPlanBonusClaimed;
+
+        document.getElementById('confirmModalTitle').innerText = `${plan.code} — ${plan.modelName}`;
+        document.getElementById('confirmModalDesc').innerText = eligibleForFirstBonus
+            ? 'First plan purchase grants a one-time +৳100 bonus.'
+            : 'You have already claimed your one-time +৳100 first-plan bonus.';
+
+        document.getElementById('confirmPriceText').innerText = `৳${formatBDT(plan.price)}`;
+        document.getElementById('confirmBonusText').innerText = eligibleForFirstBonus ? `+৳${FIRST_PLAN_BONUS_BDT}` : '৳0 (Already Claimed)';
+        document.getElementById('confirmDailyText').innerText = `+৳${formatBDT(plan.daily)}`;
+        document.getElementById('confirmTotalText').innerText = `৳${formatBDT(plan.total)}`;
+
+        document.getElementById('confirmModalBtn').onclick = function() {
+            closeConfirmModal();
+            confirmBuyPlan(plan.id);
+        };
+
+        document.getElementById('confirmPlanModal').style.display = 'flex';
+    }
+
+    function closeConfirmModal() {
+        document.getElementById('confirmPlanModal').style.display = 'none';
+    }
+
+    function renderPlans() {
+        const container = document.getElementById('planListContainer');
+        if (!container) return;
+
+        const user = getCurrentUser();
+        const activePlans = (user && user.activePlans) ? user.activePlans : {};
+        const eligibleForFirstBonus = user && !user.firstPlanBonusClaimed;
+        const now = Date.now();
+
+        container.innerHTML = productPlans.map(plan => {
+            const ap = activePlans[plan.id];
+            let badgeHTML = `<span class="badge-status badge-ready-buy">Available • ${plan.days}d</span>`;
+            let actionHTML = `
+                <button class="btn-confirm-plan" onclick="openConfirmPlanModal(${plan.id})">
+                    <i class="fas fa-check-circle"></i> Confirm Plan • ৳${formatBDT(plan.price)}
+                </button>
+            `;
+
+            if (ap) {
+                const claimedDays = ap.claimedDays || 0;
+                const isCompleted = claimedDays >= plan.days;
+                badgeHTML = `<span class="badge-status badge-purchased">Purchased (${claimedDays}/${plan.days}d)</span>`;
+
+                if (isCompleted) {
+                    actionHTML = `<div class="btn-done-25d"><i class="fas fa-check-double"></i> 25-Day Claims Completed</div>`;
+                } else {
+                    const remainingMs = (ap.lastClaimAt + CLAIM_COOLDOWN_MS) - now;
+                    if (remainingMs <= 0) {
+                        actionHTML = `
+                            <button id="claim-btn-${plan.id}" class="btn-claim-now" onclick="claimPlanReward(${plan.id})">
+                                <i class="fas fa-hand-holding-usd"></i> Claim Now (+৳${formatBDT(plan.daily)})
+                            </button>
+                        `;
+                    } else {
+                        actionHTML = `
+                            <button id="claim-btn-${plan.id}" class="btn-claim-wait" onclick="showToast('You can claim once every 24 hours!')">
+                                <i class="far fa-clock"></i> Active • Claim in <span id="cooldown-text-${plan.id}" style="color:#fde047;">${formatDuration(remainingMs)}</span>
+                            </button>
+                        `;
+                    }
+                }
+            }
+
+            const bonusLabel = eligibleForFirstBonus ? '1st Plan +৳100 Bonus' : '24h Live Claim';
+
+            return `
+                <div class="hd-plan-card">
+                    <div class="product-photo-stage">
+                        <div class="banner-top-tags">
+                            <span class="tag-choco-brand">🍫 ${plan.tagChoco}</span>
+                            <span class="tag-live-24">● 24/7 LIVE</span>
+                        </div>
+                        <img src="${plan.img}" alt="${plan.modelName}">
+                    </div>
+
+                    <div class="plan-body-box">
+                        <div class="plan-title-line">
+                            <div>
+                                <div class="plan-name-hd">${plan.code} — ${plan.modelName}</div>
+                                <div class="plan-desc-hd">Hershey's Milk Chocolate • ${bonusLabel} • 24h Claim</div>
+                            </div>
+                            ${badgeHTML}
+                        </div>
+
+                        <div class="plan-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Investment</span>
+                                <span class="metric-val">৳${formatBDT(plan.price)}</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Daily (24h)</span>
+                                <span class="metric-val emerald">+৳${formatBDT(plan.daily)}</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Total Return (${plan.days}d)</span>
+                                <span class="metric-val amber">৳${formatBDT(plan.total)}</span>
+                            </div>
+                        </div>
+
+                        ${actionHTML}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function confirmBuyPlan(id) {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        const plan = productPlans.find(p => p.id === id);
+        if (!plan) return;
+
+        if (user.activePlans[id]) {
+            showToast(`${plan.code} is already active!`);
+            return;
+        }
+
+        if (user.balance < plan.price) {
+            showToast('Insufficient balance! Please deposit first.');
+            document.getElementById('depositAmountInput').value = plan.price;
+            selectedDepositAmount = plan.price;
+            navigateTo('deposit');
+            return;
+        }
+
+        const isFirstPlanBonus = !user.firstPlanBonusClaimed;
+        const appliedBonus = isFirstPlanBonus ? FIRST_PLAN_BONUS_BDT : 0;
+
+        user.balance = Number((user.balance - plan.price + appliedBonus).toFixed(2));
+        if (isFirstPlanBonus) {
+            user.firstPlanBonusClaimed = true;
+        }
+
+        user.activePlans[id] = {
+            planId: plan.id,
+            days: plan.days,
+            claimedDays: 0,
+            purchasedAt: Date.now(),
+            lastClaimAt: Date.now()
+        };
+
+        const nowDate = new Date().toLocaleDateString('en-US');
+        user.orders.unshift({
+            type: 'plan',
+            title: `${plan.code} (${plan.modelName}) Confirmed`,
+            amount: `-৳${formatBDT(plan.price)}`,
+            status: `24h Claim Cycle (0/${plan.days} days)`,
+            date: nowDate
+        });
+
+        if (isFirstPlanBonus) {
+            const bonusEntry = {
+                title: `One-Time First Plan Bonus • ${plan.code} (${plan.modelName})`,
+                amount: `+৳${FIRST_PLAN_BONUS_BDT}`,
+                status: 'Credited Once Only',
+                date: nowDate
+            };
+            user.claims.unshift(bonusEntry);
+            user.orders.unshift({
+                type: 'claim',
+                ...bonusEntry
+            });
+        }
+
+        const db = getUsersDB();
+        db[user.phone] = user;
+        distributeInstantReferralCommission(db, user, plan.price, nowDate);
+        saveUsersDB(db);
+
+        refreshUI();
+        renderPlans();
+
+        if (isFirstPlanBonus) {
+            showToast(`${plan.code} confirmed! One-time +৳${FIRST_PLAN_BONUS_BDT} bonus credited!`);
+        } else {
+            showToast(`${plan.code} confirmed! (No extra ৳100 bonus on additional plans)`);
+        }
+    }
+
+    function claimPlanReward(id) {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        const plan = productPlans.find(p => p.id === id);
+        const ap = user.activePlans[id];
+        if (!plan || !ap) return;
+
+        if (ap.claimedDays >= plan.days) {
+            showToast('All claims for this plan are completed!');
+            return;
+        }
+
+        const remainingMs = (ap.lastClaimAt + CLAIM_COOLDOWN_MS) - Date.now();
+        if (remainingMs > 0) {
+            showToast(`Wait ${formatDuration(remainingMs)} for your next claim!`);
+            return;
+        }
+
+        ap.claimedDays += 1;
+        ap.lastClaimAt = Date.now();
+        user.balance = Number((user.balance + plan.daily).toFixed(2));
+
+        const claimEntry = {
+            title: `Daily Claim • ${plan.code} (${plan.modelName}) • Day ${ap.claimedDays}/${plan.days}`,
+            amount: `+৳${formatBDT(plan.daily)}`,
+            status: 'Claimed',
+            date: new Date().toLocaleDateString('en-US')
+        };
+
+        user.claims.unshift(claimEntry);
+        user.orders.unshift({
+            type: 'claim',
+            ...claimEntry
+        });
+
+        updateCurrentUser(user);
+        renderPlans();
+        showToast(`Success! +৳${formatBDT(plan.daily)} added to your wallet!`);
+    }
+
+    // ================= DEPOSIT (NAGAD 01754069665, 7 MIN AUTO) & WITHDRAW =================
+    function setDepositAmount(amt, btn) {
+        selectedDepositAmount = amt;
+        document.getElementById('depositAmountInput').value = amt;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function proceedToPaymentMethod() {
+        const val = parseFloat(document.getElementById('depositAmountInput').value);
+        if (isNaN(val) || val < 300) {
+            showToast('Minimum deposit is ৳300!');
+            return;
+        }
+        selectedDepositAmount = val;
+        navigateTo('payment-method');
+    }
+
+    function openGateway(methodName, dialCode, merchantNum) {
+        document.getElementById('gatewayTitle').innerText = methodName;
+        document.getElementById('gatewayDial').innerText = dialCode;
+        document.getElementById('gatewayNumber').innerText = NAGAD_DEPOSIT_NUMBER;
+        document.getElementById('gatewayAmount').innerText = selectedDepositAmount.toFixed(2) + ' BDT';
+        document.getElementById('trxIdInput').value = '';
+        navigateTo('gateway');
+    }
+
+    function copyMerchantNumber() {
+        const num = NAGAD_DEPOSIT_NUMBER;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(num).catch(() => {});
+        }
+        showToast('Copied Nagad number: ' + num);
+    }
+
+    function submitDeposit() {
+        const trx = document.getElementById('trxIdInput').value.trim().toUpperCase();
+        if (trx.length < 4) {
+            showToast('Please enter a valid Transaction ID!');
+            return;
+        }
+        const user = getCurrentUser();
+        if (!user) return;
+
+        const now = Date.now();
+        const creditAt = now + DEPOSIT_AUTO_MS;
+        const orderId = generateOrderId();
+
+        user.deposits.unshift({
+            orderId: orderId,
+            trxId: trx,
+            channel: 'NAGAD',
+            toNumber: NAGAD_DEPOSIT_NUMBER,
+            amount: selectedDepositAmount,
+            status: 'pending',
+            submittedAt: now,
+            creditAt: creditAt,
+            date: new Date(now).toLocaleDateString('en-US')
+        });
+
+        user.orders.unshift({
+            type: 'deposit',
+            title: `Nagad Deposit • Order ${orderId} (TrxID: ${trx})`,
+            amount: `+৳${formatBDT(selectedDepositAmount)}`,
+            status: 'যাচাই করা হচ্ছে (৭ মিনিটে অটো ক্রেডিট)',
+            date: new Date(now).toLocaleDateString('en-US')
+        });
+
+        updateCurrentUser(user);
+        showToast(`Order ${orderId} submitted! Auto-credits in 7 minutes.`);
+        setHistoryFilterAndOpen('deposit');
+    }
+
+    function refreshDepositStatus(orderId) {
+        const user = getCurrentUser();
+        if (!user) return;
+
+        const dep = user.deposits.find(d => d.orderId === orderId);
+        if (!dep) return;
+
+        if (dep.status === 'rejected') {
+            showToast('ডিপোজিট রিকোয়েস্ট ফেল/রিজেক্ট করা হয়েছে!');
+            renderHistory(user);
+            return;
+        }
+
+        if (dep.status === 'completed' || Date.now() >= dep.creditAt) {
+            if (dep.status === 'pending') {
+                completeAutoDeposit(user, dep);
+                updateCurrentUser(user);
+            } else {
+                renderHistory(user);
+            }
+            showToast('অ্যাকাউন্টিং নিশ্চিত করা হয়েছে (Completed)');
+            return;
+        }
+
+        const left = formatDuration(dep.creditAt - Date.now());
+        showToast(`যাচাই করা হচ্ছে — ৭ মিনিট শেষ হতে বাকি: ${left}`);
+        renderHistory(user);
+    }
+
+    function setAllWithdrawAmount() {
+        const user = getCurrentUser();
+        const bal = user ? Number(user.balance || 0) : 0;
+        const cleanVal = Number(bal.toFixed(2));
+        document.getElementById('withdrawAmount').value = cleanVal;
+        updateWithdrawTaxPreview();
+        showToast(`Set full balance: ৳${cleanVal.toFixed(2)}`);
+    }
+
+    function updateWithdrawTaxPreview() {
+        const rawVal = parseFloat(document.getElementById('withdrawAmount').value);
+        const amt = isNaN(rawVal) || rawVal < 0 ? 0 : rawVal;
+        const tax = Number((amt * WITHDRAW_TAX_RATE).toFixed(2));
+        const net = Number((amt - tax).toFixed(2));
+
+        document.getElementById('wdReqPreview').innerText = `৳${amt.toFixed(2)}`;
+        document.getElementById('wdTaxPreview').innerText = `-৳${tax.toFixed(2)}`;
+        document.getElementById('wdNetPreview').innerText = `৳${net.toFixed(2)}`;
+    }
+
+    function submitWithdraw() {
+        const method = document.getElementById('withdrawMethod').value;
+        const num = normalizePhone(document.getElementById('withdrawNumber').value);
+        const amt = parseFloat(document.getElementById('withdrawAmount').value);
+        const user = getCurrentUser();
+        if (!user) return;
+
+        if (num.length !== 11 || !num.startsWith('01')) {
+            showToast('Please enter a valid 11-digit account number!');
+            return;
+        }
+        if (isNaN(amt) || amt < 150) {
+            showToast('Minimum withdrawal is ৳150!');
+            return;
+        }
+        if (amt > user.balance) {
+            showToast('Insufficient balance!');
+            return;
+        }
+
+        const taxAmount = Number((amt * WITHDRAW_TAX_RATE).toFixed(2));
+        const netAmount = Number((amt - taxAmount).toFixed(2));
+        const now = Date.now();
+
+        user.balance = Number((user.balance - amt).toFixed(2));
+
+        user.withdraws.unshift({
+            method: method,
+            number: num,
+            amount: amt,
+            taxAmount: taxAmount,
+            netAmount: netAmount,
+            status: 'pending',
+            requestedAt: now,
+            completeAt: now + WITHDRAW_AUTO_MS,
+            date: new Date(now).toLocaleDateString('en-US')
+        });
+
+        user.orders.unshift({
+            type: 'withdraw',
+            title: `Withdrawal (${method} • ${num}) • 10% Tax (-৳${formatBDT(taxAmount)})`,
+            amount: `-৳${formatBDT(amt)}`,
+            status: `Processing • Payout ৳${formatBDT(netAmount)}`,
+            date: new Date(now).toLocaleDateString('en-US')
+        });
+
+        updateCurrentUser(user);
+        showToast(`Withdrawn via ${method}: ৳${formatBDT(amt)} (Net: ৳${formatBDT(netAmount)})`);
+        setHistoryFilterAndOpen('withdraw');
+    }
+
+    // ================= HISTORY & STATUS CARD RENDERING =================
+    function setHistoryFilter(filter) {
+        currentHistoryFilter = filter;
+        document.querySelectorAll('.hist-tab-btn').forEach(b => b.classList.remove('active'));
+        const activeBtn = document.getElementById('tab-' + filter);
+        if (activeBtn) activeBtn.classList.add('active');
+        const user = getCurrentUser();
+        if (user) {
+            processBackgroundTimers(user);
+            renderHistory(user);
+        }
+    }
+
+    function setHistoryFilterAndOpen(filter) {
+        switchTab('orders');
+        setHistoryFilter(filter);
+    }
+
+    function buildDepositStatusCard(d, now) {
+        const isDone = d.status === 'completed';
+        const isRejected = d.status === 'rejected';
+        const orderCode = d.orderId || 'N/A';
+        const leftMs = Math.max(0, (d.creditAt || now) - now);
+
+        let iconClass = 'pending';
+        let iconGlyph = 'fa-hourglass-half';
+        let titleText = 'যাচাই করা হচ্ছে';
+        let titleExtraClass = '';
+        let subText = `ট্রানজেকশন আইডি পাওয়া গেছে। ৭ মিনিটে অটো ক্রেডিট বাকি: ${formatDuration(leftMs)}`;
+        let pillClass = 'status-pill-pending';
+        let pillLabel = '● যাচাই করা হচ্ছে';
+
+        if (isDone) {
+            iconClass = 'completed';
+            iconGlyph = 'fa-check';
+            titleText = 'অ্যাকাউন্টিং নিশ্চিত করা হয়েছে';
+            subText = 'পেমেন্ট সফলভাবে নিশ্চিত করা হয়েছে এবং ব্যালেন্স যুক্ত হয়েছে।';
+            pillClass = 'status-pill-completed';
+            pillLabel = '● অ্যাকাউন্টিং নিশ্চিত করা হয়েছে';
+        } else if (isRejected) {
+            iconClass = 'rejected';
+            iconGlyph = 'fa-times';
+            titleText = 'ডিপোজিট রিকোয়েস্ট ফেল হয়েছে';
+            titleExtraClass = 'rejected';
+            subText = d.rejectReason || 'অ্যাডমিন এই ডিপোজিট রিকোয়েস্ট বাতিল করেছেন।';
+            pillClass = 'status-pill-rejected';
+            pillLabel = '● রিজেক্ট / ফেল হয়েছে';
+        }
+
+        return `
+            <div class="verify-receipt-card ${isRejected ? 'is-rejected' : ''}">
+                <div class="verify-top-actions">
+                    <button class="btn-refresh-status" onclick="refreshDepositStatus('${orderCode}')">
+                        <i class="fas fa-sync-alt"></i> স্ট্যাটাস রিফ্রেশ করুন
+                    </button>
+                    <span style="font-size:11px; color:${isRejected ? '#dc2626' : (isDone ? '#059669' : '#78716c')}; font-weight:700;">${d.date}</span>
+                </div>
+
+                <div class="verify-green-banner ${isRejected ? 'rejected-banner' : ''}">
+                    <div>
+                        <div style="font-size:15px; font-weight:700;">BDT ${formatBDT(d.amount)}</div>
+                        <div style="font-size:11.5px; opacity:0.92;">কম বা বেশি টাকা পাঠান করবেন না • ${d.toNumber || NAGAD_DEPOSIT_NUMBER}</div>
+                    </div>
+                    <span style="background:rgba(255,255,255,0.18); padding:4px 9px; border-radius:6px; font-size:11px; font-weight:700;">NAGAD</span>
+                </div>
+
+                <div class="verify-center-head">
+                    <div class="verify-check-circle ${iconClass}">
+                        <i class="fas ${iconGlyph}"></i>
+                    </div>
+                    <div class="verify-title-text ${titleExtraClass}" style="font-size:17px; font-weight:700;">
+                        ${titleText}
+                    </div>
+                    <div style="font-size:12px; color:${isRejected ? '#dc2626' : '#78716c'}; margin-top:3px;">
+                        ${subText}
+                    </div>
+                </div>
+
+                <div class="verify-detail-table">
+                    <div class="verify-row">
+                        <span style="color:#6b7280;">অর্ডার আইডি</span>
+                        <strong style="font-family:monospace; font-size:12.5px; color:#111827;">${orderCode}</strong>
+                    </div>
+                    <div class="verify-row">
+                        <span style="color:#6b7280;">পরিমাণ</span>
+                        <strong style="color:${isRejected ? '#dc2626' : '#0b6b3a'};">BDT ${Number(d.amount).toFixed(2)}</strong>
+                    </div>
+                    <div class="verify-row">
+                        <span style="color:#6b7280;">পেমেন্ট চ্যানেল</span>
+                        <span style="background:#fce7f3; color:#be185d; padding:2px 8px; border-radius:5px; font-size:11px; font-weight:700;">NAGAD</span>
+                    </div>
+                    <div class="verify-row">
+                        <span style="color:#6b7280;">জমা দেওয়া TrxID</span>
+                        <span style="background:#f3f4f6; border:1px solid #e5e7eb; padding:2px 8px; border-radius:5px; font-family:monospace; font-size:12px; font-weight:700;">${d.trxId}</span>
+                    </div>
+                    <div class="verify-row">
+                        <span style="color:#6b7280;">স্থিতি</span>
+                        <span class="${pillClass}">${pillLabel}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderHistory(user) {
+        const container = document.getElementById('ordersContainer');
+        if (!container) return;
+
+        const now = Date.now();
+        let listHTML = '';
+
+        if (currentHistoryFilter === 'deposit') {
+            if (!user.deposits || user.deposits.length === 0) {
+                listHTML = emptyCard('No deposit history found.');
+            } else {
+                listHTML = user.deposits.map(d => buildDepositStatusCard(d, now)).join('');
+            }
+        } else if (currentHistoryFilter === 'withdraw') {
+            if (!user.withdraws || user.withdraws.length === 0) {
+                listHTML = emptyCard('No withdrawal history found.');
+            } else {
+                listHTML = user.withdraws.map(w => {
+                    const statusText = w.status === 'completed' ? 'Completed' : 'Processing';
+                    const color = w.status === 'completed' ? '#059669' : '#b45309';
+                    const taxInfo = typeof w.taxAmount === 'number'
+                        ? ` • 10% Tax: -৳${formatBDT(w.taxAmount)} • Net: ৳${formatBDT(w.netAmount)}`
+                        : '';
+                    return `
+                        <div class="white-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                            <div>
+                                <div style="font-weight:700; font-size:14px;">${w.method} • ${w.number}</div>
+                                <div style="font-size:11.5px; color:#78716c;">Date: ${w.date} | ${statusText}${taxInfo}</div>
+                            </div>
+                            <div style="font-weight:700; color:${color}; white-space:nowrap;">-৳${formatBDT(w.amount)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        } else if (currentHistoryFilter === 'claim') {
+            if (!user.claims || user.claims.length === 0) {
+                listHTML = emptyCard('No claim history found.');
+            } else {
+                listHTML = user.claims.map(c => `
+                    <div class="white-card" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <div style="font-weight:700; font-size:14px;">${c.title}</div>
+                            <div style="font-size:11.5px; color:#78716c;">Date: ${c.date} | ${c.status}</div>
+                        </div>
+                        <div style="font-weight:700; color:#059669;">${c.amount}</div>
+                    </div>
+                `).join('');
+            }
+        } else {
+            const latestDepositCard = (user.deposits && user.deposits.length > 0)
+                ? buildDepositStatusCard(user.deposits[0], now)
+                : '';
+
+            const items = user.orders;
+            const ordersList = (!items || items.length === 0)
+                ? emptyCard('No transaction history yet.')
+                : items.map(ord => {
+                    const isRejectedOrder = String(ord.status || '').includes('রিজেক্ট');
+                    return `
+                        <div class="white-card" style="display:flex; justify-content:space-between; align-items:center; ${isRejectedOrder ? 'border-color:#fca5a5; background:#fff5f5;' : ''}">
+                            <div>
+                                <div style="font-weight:700; font-size:14px; color:${isRejectedOrder ? '#dc2626' : '#1c1917'};">${ord.title}</div>
+                                <div style="font-size:11.5px; color:${isRejectedOrder ? '#dc2626' : '#78716c'};">Date: ${ord.date} | ${ord.status}</div>
+                            </div>
+                            <div style="font-weight:700; color:${isRejectedOrder ? '#dc2626' : '#b45309'};">${ord.amount}</div>
+                        </div>
+                    `;
+                }).join('');
+
+            listHTML = latestDepositCard + ordersList;
+        }
+
+        container.innerHTML = listHTML;
+    }
+
+    function emptyCard(msg) {
+        return `
+            <div class="white-card" style="text-align: center; padding: 36px 20px; color: var(--text-muted);">
+                <i class="fas fa-box-open" style="font-size: 38px; margin-bottom: 10px; color: #d6d3d1;"></i>
+                <p>${msg}</p>
+            </div>
+        `;
+    }
+
+    // ================= BANK & REFERRAL =================
+    function saveBankInfo() {
+        const type = document.getElementById('savedWalletType').value;
+        const name = document.getElementById('savedWalletName').value.trim();
+        const number = normalizePhone(document.getElementById('savedWalletNum').value);
+        if (!name || number.length !== 11 || !number.startsWith('01')) {
+            showToast('Enter a valid full name and 11-digit number!');
+            return;
+        }
+        const user = getCurrentUser();
+        if (!user) return;
+        user.bankInfo = { type, name, number };
+        document.getElementById('withdrawMethod').value = type;
+        document.getElementById('withdrawNumber').value = number;
+        updateCurrentUser(user);
+        showToast('Bank details saved successfully!');
+        switchTab('account');
+    }
+
+    function copyRefLink() {
+        const user = getCurrentUser();
+        const stableCode = user ? user.refCode : generateNewRefCode();
+        const link = buildReferralUrl(stableCode);
+
+        const linkEl = document.getElementById('userRefLink');
+        if (linkEl) linkEl.innerText = link;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).catch(() => {});
+        }
+        showToast(`Referral link copied! Code: ${stableCode}`);
+    }
+
+    window.onload = function() {
+        applyRefFromUrl();
+        generateCaptcha();
+        startLiveLoops();
+        updateWithdrawTaxPreview();
+        if (getCurrentUser()) {
+            enterApp(false);
+        }
+    };
+
+    function sendTransactionToBackend(userId, type, amount) {
+        fetch('http://192.168.0.104:45267/PHP_File.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'add_transaction',
+                user_id: userId,
+                type: type,
+                amount: parseFloat(amount)
+            })
+        })
+        .then(response => response.json())
+        .then(data => console.log('Transaction logged:', data))
+        .catch(error => console.error('Error logging transaction:', error));
+    }
+</script>
+</body>
+</html>
